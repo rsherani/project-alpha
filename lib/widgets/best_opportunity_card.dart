@@ -1,19 +1,39 @@
 import 'package:flutter/material.dart';
+import '../models/ai_score_model.dart';
 import '../services/ai_score_service.dart';
 
 class BestOpportunityCard extends StatelessWidget {
-  const BestOpportunityCard({super.key});
+  final AiDecisionResult? result;
+
+  const BestOpportunityCard({super.key, this.result});
 
   @override
   Widget build(BuildContext context) {
-    final int score = AiScoreService.totalScore;
+    final int score = result?.score ?? AiScoreService.totalScore;
 
     String coin;
     String action;
     Color color;
     IconData icon;
 
-    if (score >= 80) {
+    if (result != null) {
+      coin = result!.bestOpportunity;
+      action = result!.signal;
+      color = result!.signal == "BUY"
+          ? Colors.greenAccent
+          : result!.signal == "HOLD"
+          ? Colors.lightGreen
+          : result!.signal == "WAIT"
+          ? Colors.orangeAccent
+          : Colors.redAccent;
+      icon = result!.signal == "BUY"
+          ? Icons.trending_up
+          : result!.signal == "HOLD"
+          ? Icons.pause_circle
+          : result!.signal == "WAIT"
+          ? Icons.hourglass_bottom
+          : Icons.warning_amber_rounded;
+    } else if (score >= 80) {
       coin = "BTC";
       action = "STRONG BUY";
       color = Colors.greenAccent;
@@ -38,9 +58,7 @@ class BestOpportunityCard extends StatelessWidget {
     return Card(
       color: const Color(0xFF1A2238),
       elevation: 4,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
       child: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
@@ -51,10 +69,7 @@ class BestOpportunityCard extends StatelessWidget {
                 const SizedBox(width: 10),
                 const Text(
                   "Best Opportunity",
-                  style: TextStyle(
-                    fontSize: 21,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold),
                 ),
               ],
             ),
@@ -63,8 +78,9 @@ class BestOpportunityCard extends StatelessWidget {
 
             Text(
               coin,
+              textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: 40,
+                fontSize: result == null ? 40 : 30,
                 fontWeight: FontWeight.bold,
                 color: color,
               ),
@@ -84,12 +100,10 @@ class BestOpportunityCard extends StatelessWidget {
             const SizedBox(height: 18),
 
             Text(
-              "AI Recommendation based on overall market score.",
+              result?.conclusionHi ??
+                  "AI Recommendation based on overall market score.",
               textAlign: TextAlign.center,
-              style: TextStyle(
-                color: Colors.white70,
-                fontSize: 15,
-              ),
+              style: TextStyle(color: Colors.white70, fontSize: 15),
             ),
           ],
         ),

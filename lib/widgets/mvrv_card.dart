@@ -27,9 +27,7 @@ class MvrvCard extends StatelessWidget {
 
     return Card(
       color: const Color(0xFF1A2238),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
       child: Padding(
         padding: const EdgeInsets.all(18),
         child: Column(
@@ -37,17 +35,11 @@ class MvrvCard extends StatelessWidget {
           children: [
             const Row(
               children: [
-                Icon(
-                  Icons.analytics,
-                  color: Colors.purpleAccent,
-                ),
+                Icon(Icons.analytics, color: Colors.purpleAccent),
                 SizedBox(width: 10),
                 Text(
                   'MVRV INDICATOR',
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                 ),
               ],
             ),
@@ -61,11 +53,16 @@ class MvrvCard extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 10),
+            Text('Value : ${data['value']}'),
+            Text('Signal : ${data['signal']}'),
+            const SizedBox(height: 8),
             Text(
-              'Value : ${data['value']}',
+              '${data['status']} • ${data['source']}',
+              style: const TextStyle(color: Colors.white54, fontSize: 12),
             ),
             Text(
-              'Signal : ${data['signal']}',
+              data['note'].toString(),
+              style: const TextStyle(color: Colors.white54, fontSize: 12),
             ),
           ],
         ),

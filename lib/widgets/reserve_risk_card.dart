@@ -27,9 +27,7 @@ class ReserveRiskCard extends StatelessWidget {
 
     return Card(
       color: const Color(0xFF1A2238),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
       child: Padding(
         padding: const EdgeInsets.all(18),
         child: Column(
@@ -37,17 +35,11 @@ class ReserveRiskCard extends StatelessWidget {
           children: [
             const Row(
               children: [
-                Icon(
-                  Icons.shield,
-                  color: Colors.tealAccent,
-                ),
+                Icon(Icons.shield, color: Colors.tealAccent),
                 SizedBox(width: 10),
                 Text(
                   "RESERVE RISK",
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                 ),
               ],
             ),
@@ -63,6 +55,15 @@ class ReserveRiskCard extends StatelessWidget {
             const SizedBox(height: 10),
             Text("Value : ${data["value"]}"),
             Text("Signal : ${data["signal"]}"),
+            const SizedBox(height: 8),
+            Text(
+              "${data["status"]} • ${data["source"]}",
+              style: const TextStyle(color: Colors.white54, fontSize: 12),
+            ),
+            Text(
+              data["note"].toString(),
+              style: const TextStyle(color: Colors.white54, fontSize: 12),
+            ),
           ],
         ),
       ),

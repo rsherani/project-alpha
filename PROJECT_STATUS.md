@@ -1,7 +1,7 @@
 # Project Alpha Status
 
 Audit date: 2026-07-11
-Branch: `codex/project-audit-fix`
+Branch: `codex/live-ai-decision-engine`
 
 ## Existing Screens
 
@@ -98,7 +98,7 @@ Branch: `codex/project-audit-fix`
 - Portfolio tab keeps the live crypto market flow through `CryptoService`.
 - News page keeps the existing `NewsService` and `NewsCard` flow, now using public RSS-backed crypto news sources with fallback.
 - News page includes loading, error, retry, and empty-state handling.
-- AI page now uses the existing AI/market intelligence cards without creating duplicates.
+- AI page now uses the existing AI/market intelligence cards without creating duplicates and loads a unified live AI decision result.
 - Settings page opens as a simple settings list.
 - Portfolio services for investment, current value, profit/loss, ROI, and DCA allocation are preserved.
 - Live crypto price service is preserved and still uses CoinGecko market data.
@@ -119,7 +119,6 @@ These files are present but are not reached from `lib/main.dart` through the cur
 - `lib/app/app_initializer.dart`
 - `lib/core/theme/app_colors.dart`
 - `lib/core/theme/app_theme.dart`
-- `lib/models/ai_score_model.dart`
 - `lib/screens/notification_page.dart`
 - `lib/screens/profile_page.dart`
 - `lib/screens/watchlist_page.dart`
@@ -178,6 +177,7 @@ Current status:
 - `flutter analyze` passes with no issues.
 - `flutter test` passes.
 - Chrome verification passes for News: the News tab displays real crypto news items from the public RSS-backed feed.
+- Chrome verification passes for AI: the AI tab displays the unified live AI score, source rows, estimated metric labels, and reused AI cards.
 
 ## News Source Result
 
@@ -193,11 +193,41 @@ Current status:
 
 - News page opens in Chrome and displays real news article cards.
 
+## Live AI Decision Engine Result
+
+Built:
+
+- Extended the existing `DecisionEngineService` into the unified live AI decision engine.
+- Reused existing AI cards and connected the AI page to one `AiDecisionResult`.
+- Added loading, retry, error, cached-data, and offline fallback handling to the AI page.
+- Added source names and last updated timestamps for live AI inputs.
+- Added focused tests for final AI score and BUY/HOLD/WAIT/REDUCE RISK signal calculation.
+
+Live public sources used:
+
+- CoinGecko Markets: BTC, ETH, BNB, and CAKE live prices plus 24-hour price change.
+- Alternative.me: Fear & Greed Index.
+- CoinGecko Global: Bitcoin dominance and overall crypto market trend.
+
+Estimated or unavailable metrics:
+
+- Smart Money View is a Project Alpha model estimate based on public market data, not institutional order-flow data.
+- Bitcoin Cycle View is a Project Alpha model estimate based on live market trend, BTC change, and sentiment.
+- MVRV is shown as an estimated model value, not live on-chain MVRV data.
+- Reserve Risk is shown as an estimated model value, not live Reserve Risk data.
+
+Current status:
+
+- `flutter pub get` passes.
+- `flutter analyze` passes with no issues.
+- `flutter test` passes with 4 tests.
+- Chrome verification passes for Home, Portfolio, News, AI, and Settings.
+
 ## Recommended Next Steps
 
 - Decide whether `ProjectAlphaService` should be moved from `lib/screens` to `lib/services` in a future cleanup.
 - Choose one theme/color location: either `lib/core/theme` or `lib/utils`.
 - Decide whether Watchlist, Profile, and Notifications should be added to navigation or kept as future screens.
 - Add widget tests for bottom navigation tabs.
-- Add tests for AI scoring, risk management, portfolio calculations, and DCA allocation.
+- Broaden tests for risk management, portfolio calculations, and DCA allocation.
 - Add user-friendly empty/error states for Portfolio network failures.
