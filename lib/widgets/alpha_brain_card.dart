@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../services/project_alpha_service.dart';
+import '../screens/project_alpha_service.dart';
 
 class AlphaBrainCard extends StatelessWidget {
   const AlphaBrainCard({super.key});

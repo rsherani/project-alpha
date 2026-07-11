@@ -1,4 +1,4 @@
-import 'project_alpha_service.dart';
+import '../screens/project_alpha_service.dart';
 import 'market_service.dart';
 import 'crypto_service.dart';
 import 'ai_score_service.dart';

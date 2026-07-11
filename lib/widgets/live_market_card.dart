@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../models/coin_model.dart';
 import '../services/crypto_service.dart';
 
 class LiveMarketCard extends StatefulWidget {
@@ -9,7 +10,7 @@ class LiveMarketCard extends StatefulWidget {
 }
 
 class _LiveMarketCardState extends State<LiveMarketCard> {
-  List<Map<String, dynamic>> coins = [];
+  List<CoinModel> coins = [];
   bool loading = true;
 
   @override
@@ -83,16 +84,14 @@ class _LiveMarketCardState extends State<LiveMarketCard> {
                     CircleAvatar(
                       radius: 18,
                       backgroundImage:
-                          NetworkImage(coin["image"]),
+                          NetworkImage(coin.image),
                     ),
 
                     const SizedBox(width: 12),
 
                     Expanded(
                       child: Text(
-                        coin["symbol"]
-                            .toString()
-                            .toUpperCase(),
+                        coin.symbol.toUpperCase(),
                         style: const TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 18,
@@ -105,7 +104,7 @@ class _LiveMarketCardState extends State<LiveMarketCard> {
                           CrossAxisAlignment.end,
                       children: [
                         Text(
-                          "\$${coin["currentPrice"]}",
+                          "\$${coin.currentPrice.toStringAsFixed(2)}",
                           style: const TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 17,
@@ -113,10 +112,10 @@ class _LiveMarketCardState extends State<LiveMarketCard> {
                         ),
 
                         Text(
-                          "${coin["priceChange24h"].toStringAsFixed(2)}%",
+                          "${coin.priceChange24h.toStringAsFixed(2)}%",
                           style: TextStyle(
                             color: changeColor(
-                              coin["priceChange24h"],
+                              coin.priceChange24h,
                             ),
                             fontWeight: FontWeight.bold,
                           ),

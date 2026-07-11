@@ -1,11 +1,11 @@
-import 'alpha_brain_service.dart';
-import 'ai_master_service.dart';
-import 'world_direction_service.dart';
-import 'market_mood_service.dart';
-import 'market_cycle_service.dart';
-import 'smart_money_service.dart';
-import 'portfolio_ai_service.dart';
-import 'risk_management_service.dart';
+import '../services/alpha_brain_service.dart';
+import '../services/ai_master_service.dart';
+import '../services/world_direction_service.dart';
+import '../services/market_mood_service.dart';
+import '../services/market_cycle_service.dart';
+import '../services/smart_money_service.dart';
+import '../services/portfolio_ai_service.dart';
+import '../services/risk_management_service.dart';
 
 class ProjectAlphaService {
   static Map<String, dynamic> dashboard() {

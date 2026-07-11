@@ -30,7 +30,7 @@ class NewsCard extends StatelessWidget {
                 height: 180,
                 width: double.infinity,
                 fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) {
+                errorBuilder: (_, _, _) {
                   return const SizedBox.shrink();
                 },
               ),
