@@ -1,7 +1,7 @@
 # Project Alpha Status
 
 Audit date: 2026-07-11
-Branch: `codex/live-ai-decision-engine`
+Branch: `codex/portfolio-dca-engine`
 
 ## Existing Screens
 
@@ -222,6 +222,92 @@ Current status:
 - `flutter analyze` passes with no issues.
 - `flutter test` passes with 4 tests.
 - Chrome verification passes for Home, Portfolio, News, AI, and Settings.
+
+## Portfolio/DCA Engine Result
+
+Built:
+
+- Upgraded the existing `lib/screens/portfolio_page.dart`; no duplicate Portfolio screen was created.
+- Added Portfolio Summary, New DCA Entry, Coin-wise Holdings, Allocation Breakdown, DCA Transaction History, Profit/Loss and ROI, and Average Price per coin sections.
+- User inputs are limited to INR Deposit Amount and USDT Buy Price in INR.
+- Fixed allocation is BTC 50%, ETH 30%, BNB 10%, and CAKE 10%.
+- New DCA entries use live CoinGecko prices for BTC, ETH, BNB, and CAKE. Cached prices can be displayed, but new purchases are blocked unless status is Live.
+- The page shows Live, Cached, or Unavailable price status, CoinGecko source name, and last updated time.
+- Added validation for empty, zero, negative, invalid, and unavailable price inputs.
+- Added duplicate-submit protection while saving.
+- Added edit support using the transaction's saved verified price snapshot.
+- Added delete support with a confirmation dialog; portfolio data is never silently deleted.
+- Added persistent reload verification for DCA entries.
+
+Storage method used:
+
+- Reused and upgraded `lib/services/storage_service.dart`.
+- Storage now uses `shared_preferences` with JSON encoding.
+- DCA transactions are saved under `PortfolioService.dcaStorageKey`: `portfolio_dca_transactions_v1`.
+- Cached live price snapshots are saved under `portfolio_price_cache_v1`.
+- The existing storage API shape (`save`, `read`, `remove`, `clear`, `contains`) remains available, with `readAsync` added for persistent reads.
+
+Calculation formulas:
+
+- Total USDT Purchased = INR Deposit / USDT Buy Price in INR.
+- Coin Allocated USDT = Total USDT Purchased * fixed allocation.
+- Coin Quantity = Coin Allocated USDT / saved coin price snapshot.
+- Coin Total Investment = sum of allocated USDT for that coin.
+- Coin Total Quantity = sum of saved quantities for that coin.
+- Average Buy Price = Coin Total Investment / Coin Total Quantity.
+- Current Portfolio Value = Coin Total Quantity * Current Price.
+- Profit/Loss = Current Portfolio Value - Total Investment.
+- ROI % = Profit/Loss / Total Investment * 100.
+- Current Allocation % = Coin Current Portfolio Value / Total Portfolio Value * 100.
+- Total ROI % = Total Profit/Loss / Total USDT Purchased * 100.
+
+Files changed for Portfolio/DCA functionality:
+
+- `lib/models/portfolio_model.dart`
+- `lib/screens/portfolio_page.dart`
+- `lib/services/dca_service.dart`
+- `lib/services/portfolio_service.dart`
+- `lib/services/storage_service.dart`
+- `lib/utils/formatter.dart`
+- `pubspec.yaml`
+- `pubspec.lock`
+- `macos/Flutter/GeneratedPluginRegistrant.swift`
+- `test/dca_portfolio_service_test.dart`
+
+Branch cleanup:
+
+- Unrelated formatter-only changes from the earlier full-project format pass were reverted.
+- Final branch changes are limited to Portfolio/DCA code, required storage dependency files, tests, and this status document.
+
+Tests added:
+
+- INR to USDT calculation.
+- 50/30/10/10 allocation.
+- Coin quantity calculation.
+- Average buy price.
+- Portfolio value.
+- Profit/Loss.
+- ROI %.
+- Multiple DCA transaction aggregation.
+- Edit/delete transaction calculations.
+- Invalid input and unavailable price handling.
+
+Current status:
+
+- `dart format` on necessary changed Dart files passes.
+- `flutter pub get` passes.
+- `flutter analyze` passes with no issues.
+- `flutter test` passes with 11 tests.
+- `flutter build web` passes.
+- `flutter run -d chrome --web-port=7357` launched and attached to the Chrome web device.
+- Browser verification on the served production web build passed for Home, Portfolio, News, AI, and Settings.
+- Portfolio verification passed for live price status, DCA entry save, allocation preview, totals update, holdings update, history row, edit, delete confirmation, delete recalculation, and reload persistence.
+
+Remaining limitations:
+
+- Automated browser control in this environment can inspect only the Codex in-app browser, not the spawned Chrome window. The Chrome device run was confirmed from Flutter logs; interaction verification was performed against the built web app served locally from the same final code.
+- Current portfolio values are denominated in USDT while total deposited capital is also shown in INR.
+- Historical edits keep the original verified price snapshot instead of replacing it with a new live market snapshot.
 
 ## Recommended Next Steps
 
