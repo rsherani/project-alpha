@@ -1,5 +1,9 @@
 class MvrvService {
   static double _value = 1.80;
+  static const String dataStatus = "Estimated";
+  static const String dataSource = "Project Alpha model";
+  static const String note =
+      "Estimated model value, not live on-chain MVRV data.";
 
   static double get value => _value;
 
@@ -26,6 +30,9 @@ class MvrvService {
       "value": _value,
       "signal": signal,
       "marketPhase": marketPhase,
+      "status": dataStatus,
+      "source": dataSource,
+      "note": note,
     };
   }
 }

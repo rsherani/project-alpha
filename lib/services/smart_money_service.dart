@@ -3,6 +3,20 @@ import 'reserve_risk_service.dart';
 import 'mvrv_service.dart';
 
 class SmartMoneyService {
+  static String dataStatus = "Estimated";
+  static String dataSource = "Project Alpha model";
+  static DateTime? lastUpdated;
+
+  static void updateMetadata({
+    String? status,
+    String? source,
+    DateTime? updatedAt,
+  }) {
+    if (status != null) dataStatus = status;
+    if (source != null) dataSource = source;
+    if (updatedAt != null) lastUpdated = updatedAt;
+  }
+
   static int get score {
     int score = 0;
 
@@ -40,6 +54,9 @@ class SmartMoneyService {
       "score": score,
       "signal": signal,
       "trend": trend,
+      "status": dataStatus,
+      "source": dataSource,
+      "lastUpdated": lastUpdated,
     };
   }
 }

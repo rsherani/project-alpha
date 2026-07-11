@@ -2,6 +2,10 @@ class ReserveRiskService {
   const ReserveRiskService._();
 
   static double _value = 0.0035;
+  static const String dataStatus = "Estimated";
+  static const String dataSource = "Project Alpha model";
+  static const String note =
+      "Estimated model value, not live Reserve Risk data.";
 
   static double get value => _value;
 
@@ -15,6 +19,9 @@ class ReserveRiskService {
         'value': _value,
         'marketPhase': 'HIGH OPPORTUNITY',
         'signal': 'STRONG BUY',
+        'status': dataStatus,
+        'source': dataSource,
+        'note': note,
       };
     }
 
@@ -23,6 +30,9 @@ class ReserveRiskService {
         'value': _value,
         'marketPhase': 'ACCUMULATION ZONE',
         'signal': 'BUY',
+        'status': dataStatus,
+        'source': dataSource,
+        'note': note,
       };
     }
 
@@ -31,6 +41,9 @@ class ReserveRiskService {
         'value': _value,
         'marketPhase': 'NEUTRAL ZONE',
         'signal': 'HOLD',
+        'status': dataStatus,
+        'source': dataSource,
+        'note': note,
       };
     }
 
@@ -38,6 +51,9 @@ class ReserveRiskService {
       'value': _value,
       'marketPhase': 'HIGH RISK ZONE',
       'signal': 'REDUCE RISK',
+      'status': dataStatus,
+      'source': dataSource,
+      'note': note,
     };
   }
 }

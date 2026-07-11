@@ -27,9 +27,7 @@ class SmartMoneyCard extends StatelessWidget {
 
     return Card(
       color: const Color(0xFF1A2238),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
       child: Padding(
         padding: const EdgeInsets.all(18),
         child: Column(
@@ -37,17 +35,11 @@ class SmartMoneyCard extends StatelessWidget {
           children: [
             const Row(
               children: [
-                Icon(
-                  Icons.account_balance,
-                  color: Colors.cyanAccent,
-                ),
+                Icon(Icons.account_balance, color: Colors.cyanAccent),
                 SizedBox(width: 10),
                 Text(
                   "SMART MONEY",
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                 ),
               ],
             ),
@@ -63,6 +55,11 @@ class SmartMoneyCard extends StatelessWidget {
             const SizedBox(height: 10),
             Text("Score : ${data["score"]}/100"),
             Text("Signal : ${data["signal"]}"),
+            const SizedBox(height: 8),
+            Text(
+              "${data["status"]} • ${data["source"]}",
+              style: const TextStyle(color: Colors.white54, fontSize: 12),
+            ),
           ],
         ),
       ),

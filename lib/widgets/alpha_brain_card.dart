@@ -1,48 +1,42 @@
 import 'package:flutter/material.dart';
 
+import '../models/ai_score_model.dart';
 import '../screens/project_alpha_service.dart';
 
 class AlphaBrainCard extends StatelessWidget {
-  const AlphaBrainCard({super.key});
+  final AiDecisionResult? result;
+
+  const AlphaBrainCard({super.key, this.result});
 
   @override
   Widget build(BuildContext context) {
-    final int score = ProjectAlphaService.score;
-    final String signal = ProjectAlphaService.finalSignal;
-    final String summary = ProjectAlphaService.summary;
+    final int score = result?.score ?? ProjectAlphaService.score;
+    final String signal = result?.signal ?? ProjectAlphaService.finalSignal;
+    final String summary = result?.conclusionHi ?? ProjectAlphaService.summary;
 
     final Color color = score >= 80
         ? Colors.greenAccent
         : score >= 60
-            ? Colors.lightGreen
-            : score >= 40
-                ? Colors.orangeAccent
-                : Colors.redAccent;
+        ? Colors.lightGreen
+        : score >= 40
+        ? Colors.orangeAccent
+        : Colors.redAccent;
 
     return Card(
       color: const Color(0xFF1A2238),
       elevation: 5,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
       child: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
           children: [
             const Row(
               children: [
-                Icon(
-                  Icons.psychology,
-                  size: 32,
-                  color: Colors.cyanAccent,
-                ),
+                Icon(Icons.psychology, size: 32, color: Colors.cyanAccent),
                 SizedBox(width: 12),
                 Text(
                   'ALPHA BRAIN',
-                  style: TextStyle(
-                    fontSize: 21,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold),
                 ),
               ],
             ),
@@ -82,6 +76,14 @@ class AlphaBrainCard extends StatelessWidget {
                 height: 1.4,
               ),
             ),
+            if (result != null) ...[
+              const SizedBox(height: 10),
+              Text(
+                "Confidence: ${result!.confidence}% • ${result!.marketMood}",
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Colors.white54, fontSize: 13),
+              ),
+            ],
           ],
         ),
       ),

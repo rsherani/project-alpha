@@ -1,10 +1,21 @@
 class BitcoinCycleService {
   static int _score = 70;
+  static String dataStatus = "Estimated";
+  static String dataSource = "Project Alpha model";
+  static DateTime? lastUpdated;
 
   static int get score => _score;
 
-  static void update(int newScore) {
+  static void update(
+    int newScore, {
+    String? status,
+    String? source,
+    DateTime? updatedAt,
+  }) {
     _score = newScore.clamp(0, 100);
+    if (status != null) dataStatus = status;
+    if (source != null) dataSource = source;
+    if (updatedAt != null) lastUpdated = updatedAt;
   }
 
   static String get phase {
@@ -28,6 +39,9 @@ class BitcoinCycleService {
       "score": _score,
       "phase": phase,
       "signal": signal,
+      "status": dataStatus,
+      "source": dataSource,
+      "lastUpdated": lastUpdated,
     };
   }
 }
