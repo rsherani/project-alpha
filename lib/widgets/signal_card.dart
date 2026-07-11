@@ -53,7 +53,7 @@ class SignalCard extends StatelessWidget {
           children: [
             CircleAvatar(
               radius: 28,
-              backgroundColor: signalColor.withOpacity(0.2),
+              backgroundColor: signalColor.withValues(alpha: 0.2),
               child: Icon(
                 signalIcon,
                 color: signalColor,

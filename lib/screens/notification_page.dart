@@ -43,7 +43,7 @@ class _NotificationPageState extends State<NotificationPage> {
           : ListView.separated(
               padding: const EdgeInsets.all(16),
               itemCount: notifications.length,
-              separatorBuilder: (_, __) =>
+              separatorBuilder: (_, _) =>
                   const SizedBox(height: 12),
               itemBuilder: (context, index) {
                 return Card(

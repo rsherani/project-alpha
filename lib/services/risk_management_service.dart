@@ -1,31 +1,51 @@
-class ReserveRiskService {
-  static double _value = 0.45;
+import 'ai_score_service.dart';
 
-  static double get value => _value;
+class RiskManagementService {
+  static int get riskScore =>
+      (100 - AiScoreService.score).clamp(0, 100).toInt();
 
-  static void update(double newValue) {
-    _value = newValue;
+  static String get level {
+    if (riskScore <= 20) return "LOW";
+    if (riskScore <= 40) return "MODERATE";
+    if (riskScore <= 60) return "MEDIUM";
+    if (riskScore <= 80) return "HIGH";
+    return "EXTREME";
   }
 
-  static String get signal {
-    if (_value < 0.20) return "STRONG BUY";
-    if (_value < 0.40) return "BUY";
-    if (_value < 0.60) return "HOLD";
-    return "SELL";
+  static String get recommendation {
+    if (riskScore <= 20) return "Continue SIP";
+    if (riskScore <= 40) return "Buy Carefully";
+    if (riskScore <= 60) return "Hold Position";
+    if (riskScore <= 80) return "Reduce Risk";
+    return "Stay in USDT";
   }
 
-  static String get marketPhase {
-    if (_value < 0.20) return "Deep Value";
-    if (_value < 0.40) return "Accumulation";
-    if (_value < 0.60) return "Neutral";
-    return "Overheated";
+  static String get message {
+    if (riskScore <= 20) {
+      return "Market risk is low based on the current AI score.";
+    }
+
+    if (riskScore <= 40) {
+      return "Risk is manageable, but entries should stay disciplined.";
+    }
+
+    if (riskScore <= 60) {
+      return "Risk is balanced. Avoid aggressive position sizing.";
+    }
+
+    if (riskScore <= 80) {
+      return "Risk is elevated. Protect capital before adding exposure.";
+    }
+
+    return "Risk is extreme. New buying should wait for confirmation.";
   }
 
   static Map<String, dynamic> report() {
     return {
-      "value": _value,
-      "signal": signal,
-      "marketPhase": marketPhase,
+      "riskScore": riskScore,
+      "level": level,
+      "recommendation": recommendation,
+      "message": message,
     };
   }
 }
