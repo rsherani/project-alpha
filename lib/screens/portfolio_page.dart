@@ -23,8 +23,6 @@ class PortfolioPage extends StatefulWidget {
 }
 
 class _PortfolioPageState extends State<PortfolioPage> {
-  static const String _priceCacheKey = 'portfolio_price_cache_v1';
-
   final TextEditingController _inrController = TextEditingController();
   final TextEditingController _usdtPriceController = TextEditingController();
   final TextEditingController _sellQuantityController = TextEditingController();
@@ -118,7 +116,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
       }
 
       final updatedAt = _latestCoinUpdate(requiredCoins) ?? DateTime.now();
-      await StorageService.save(_priceCacheKey, {
+      await StorageService.save(PortfolioService.priceCacheKey, {
         'source': DcaService.priceSourceName,
         'lastUpdated': updatedAt.toIso8601String(),
         'coins': requiredCoins.map((coin) => coin.toJson()).toList(),
@@ -194,7 +192,7 @@ class _PortfolioPageState extends State<PortfolioPage> {
 
   Future<bool> _loadCachedPrices() async {
     final cached = await StorageService.readAsync<Map<String, dynamic>>(
-      _priceCacheKey,
+      PortfolioService.priceCacheKey,
     );
 
     if (cached == null) {
