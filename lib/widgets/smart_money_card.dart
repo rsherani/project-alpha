@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
-
-import '../services/smart_money_service.dart';
+import '../models/ai_score_model.dart';
 
 class SmartMoneyCard extends StatelessWidget {
-  const SmartMoneyCard({super.key});
+  final AiDecisionResult? result;
+  const SmartMoneyCard({super.key, this.result});
 
   @override
   Widget build(BuildContext context) {
-    final data = SmartMoneyService.report();
+    final view = result?.smartMoneyView ?? "Neutral";
+    final score = result?.smartMoneyScore ?? 50;
+    final signal = result?.signal ?? "HOLD";
 
     Color color = Colors.red;
-
-    switch (data["signal"]) {
+    switch (signal) {
       case "STRONG BUY":
         color = Colors.greenAccent;
         break;
@@ -45,7 +46,7 @@ class SmartMoneyCard extends StatelessWidget {
             ),
             const SizedBox(height: 20),
             Text(
-              data["trend"],
+              view,
               style: TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
@@ -53,12 +54,12 @@ class SmartMoneyCard extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 10),
-            Text("Score : ${data["score"]}/100"),
-            Text("Signal : ${data["signal"]}"),
+            Text("Score : $score/100"),
+            Text("Signal : $signal"),
             const SizedBox(height: 8),
-            Text(
-              "${data["status"]} • ${data["source"]}",
-              style: const TextStyle(color: Colors.white54, fontSize: 12),
+            const Text(
+              "Live Data • Project Alpha model",
+              style: TextStyle(color: Colors.white54, fontSize: 12),
             ),
           ],
         ),

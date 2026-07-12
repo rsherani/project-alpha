@@ -1,30 +1,21 @@
 import 'package:flutter/material.dart';
-
-import '../services/bitcoin_cycle_service.dart';
+import '../models/ai_score_model.dart';
 
 class BitcoinCycleCard extends StatelessWidget {
-  const BitcoinCycleCard({super.key});
+  final AiDecisionResult? result;
+  const BitcoinCycleCard({super.key, this.result});
 
   @override
   Widget build(BuildContext context) {
-    final data = BitcoinCycleService.report();
+    final view = result?.bitcoinCycleView ?? "Accumulation Phase";
+    final score = result?.bitcoinCycleScore ?? 50;
+    final signal = result?.signal ?? "HOLD";
 
-    Color color = Colors.red;
-
-    switch (data["signal"]) {
-      case "STRONG BUY":
-        color = Colors.greenAccent;
-        break;
-      case "BUY":
-        color = Colors.green;
-        break;
-      case "HOLD":
-        color = Colors.orange;
-        break;
-      case "REDUCE RISK":
-        color = Colors.deepOrange;
-        break;
-    }
+    Color color = Colors.orange;
+    if (signal == "STRONG BUY") color = Colors.greenAccent;
+    if (signal == "BUY") color = Colors.green;
+    if (signal == "REDUCE RISK") color = Colors.deepOrange;
+    if (signal == "SELL") color = Colors.red;
 
     return Card(
       color: const Color(0xFF1A2238),
@@ -46,7 +37,7 @@ class BitcoinCycleCard extends StatelessWidget {
             ),
             const SizedBox(height: 20),
             Text(
-              data["phase"],
+              view,
               style: TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
@@ -54,12 +45,12 @@ class BitcoinCycleCard extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 10),
-            Text("Score : ${data["score"]}/100"),
-            Text("Signal : ${data["signal"]}"),
+            Text("Score : $score/100"),
+            Text("Signal : $signal"),
             const SizedBox(height: 8),
-            Text(
-              "${data["status"]} • ${data["source"]}",
-              style: const TextStyle(color: Colors.white54, fontSize: 12),
+            const Text(
+              "Live • Project Alpha model",
+              style: TextStyle(color: Colors.white54, fontSize: 12),
             ),
           ],
         ),

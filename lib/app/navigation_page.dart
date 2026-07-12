@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'home_page.dart';
+import '../screens/live_market_page.dart';
 import '../screens/portfolio_page.dart';
 import '../screens/reports_page.dart';
 import '../screens/news_page.dart';
@@ -19,6 +20,7 @@ class _NavigationPageState extends State<NavigationPage> {
 
   final List<Widget> pages = const [
     HomePage(),
+    LiveMarketPage(),
     PortfolioPage(),
     ReportsPage(),
     NewsPage(),
@@ -42,9 +44,11 @@ class _NavigationPageState extends State<NavigationPage> {
         },
 
         items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.dashboard), label: "Home"),
+
           BottomNavigationBarItem(
-            icon: Icon(Icons.dashboard),
-            label: "Home",
+            icon: Icon(Icons.show_chart),
+            label: "Markets",
           ),
 
           BottomNavigationBarItem(
@@ -57,15 +61,9 @@ class _NavigationPageState extends State<NavigationPage> {
             label: "Reports",
           ),
 
-          BottomNavigationBarItem(
-            icon: Icon(Icons.newspaper),
-            label: "News",
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.newspaper), label: "News"),
 
-          BottomNavigationBarItem(
-            icon: Icon(Icons.psychology),
-            label: "AI",
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.psychology), label: "AI"),
 
           BottomNavigationBarItem(
             icon: Icon(Icons.settings),

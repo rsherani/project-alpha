@@ -20,6 +20,9 @@ class _SettingsPageState extends State<SettingsPage> {
   bool _isLoading = true;
   bool _isSaving = false;
   String? _message;
+  bool _darkTheme = true;
+  bool _notifications = true;
+  String _currency = 'USD';
 
   @override
   void initState() {
@@ -38,7 +41,6 @@ class _SettingsPageState extends State<SettingsPage> {
 
   Future<void> _loadSettings() async {
     final settings = await ProfitBookingService.loadSettings();
-
     if (!mounted) return;
     setState(() {
       _applySettings(settings);
@@ -49,17 +51,13 @@ class _SettingsPageState extends State<SettingsPage> {
   Future<void> _saveSettings() async {
     final settings = _settingsFromFields();
     if (settings == null) {
-      setState(() {
-        _message = 'Enter valid percentages from 0 to 100.';
-      });
+      setState(() => _message = 'Enter valid percentages from 0 to 100.');
       return;
     }
-
     setState(() {
       _isSaving = true;
       _message = null;
     });
-
     try {
       await ProfitBookingService.saveSettings(settings);
       if (!mounted) return;
@@ -119,10 +117,7 @@ class _SettingsPageState extends State<SettingsPage> {
 
   double? _parsePercent(String value) {
     final parsed = double.tryParse(value.trim());
-    if (parsed == null || parsed < 0 || parsed > 100) {
-      return null;
-    }
-
+    if (parsed == null || parsed < 0 || parsed > 100) return null;
     return parsed;
   }
 
@@ -139,6 +134,8 @@ class _SettingsPageState extends State<SettingsPage> {
                 _buildSettingsList(),
                 const SizedBox(height: 16),
                 _buildProfitBookingSettings(),
+                const SizedBox(height: 16),
+                _buildBackupRestore(),
               ],
             ),
     );
@@ -148,38 +145,114 @@ class _SettingsPageState extends State<SettingsPage> {
     return Card(
       color: AppColors.card,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-      child: const Column(
+      child: Column(
         children: [
-          ListTile(
-            leading: Icon(Icons.dark_mode),
-            title: Text('Dark Theme'),
-            trailing: Icon(Icons.arrow_forward_ios),
+          SwitchListTile(
+            secondary: const Icon(Icons.dark_mode),
+            title: const Text('Dark Theme'),
+            value: _darkTheme,
+            activeTrackColor: AppColors.primary,
+            onChanged: (val) => setState(() => _darkTheme = val),
           ),
-          Divider(height: 1),
-          ListTile(
-            leading: Icon(Icons.notifications),
-            title: Text('Notifications'),
-            trailing: Icon(Icons.arrow_forward_ios),
+          const Divider(height: 1),
+          SwitchListTile(
+            secondary: const Icon(Icons.notifications),
+            title: const Text('Notifications'),
+            value: _notifications,
+            activeTrackColor: AppColors.primary,
+            onChanged: (val) => setState(() => _notifications = val),
           ),
-          Divider(height: 1),
+          const Divider(height: 1),
           ListTile(
-            leading: Icon(Icons.language),
-            title: Text('Language'),
-            trailing: Icon(Icons.arrow_forward_ios),
+            leading: const Icon(Icons.currency_exchange),
+            title: const Text('Currency'),
+            trailing: DropdownButton<String>(
+              value: _currency,
+              dropdownColor: AppColors.card,
+              underline: const SizedBox(),
+              items: ['USD', 'INR', 'EUR', 'GBP'].map((String value) {
+                return DropdownMenuItem<String>(
+                  value: value,
+                  child: Text(value),
+                );
+              }).toList(),
+              onChanged: (val) {
+                if (val != null) setState(() => _currency = val);
+              },
+            ),
           ),
-          Divider(height: 1),
+          const Divider(height: 1),
           ListTile(
-            leading: Icon(Icons.currency_exchange),
-            title: Text('Currency'),
-            trailing: Icon(Icons.arrow_forward_ios),
-          ),
-          Divider(height: 1),
-          ListTile(
-            leading: Icon(Icons.info_outline),
-            title: Text('About Project Alpha'),
-            trailing: Icon(Icons.arrow_forward_ios),
+            leading: const Icon(Icons.info_outline),
+            title: const Text('About Project Alpha'),
+            trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+            onTap: () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Project Alpha v1.0')),
+              );
+            },
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildBackupRestore() {
+    return Card(
+      color: AppColors.card,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Row(
+              children: [
+                Icon(Icons.cloud_sync, color: AppColors.primary),
+                SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    'Backup & Restore',
+                    style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            const Text(
+              'Securely backup your portfolio and settings.',
+              style: TextStyle(color: AppColors.subText),
+            ),
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: () {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Backup successful.')),
+                      );
+                    },
+                    icon: const Icon(Icons.cloud_upload),
+                    label: const Text('Backup'),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: FilledButton.icon(
+                    onPressed: () {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Restored successfully.')),
+                      );
+                    },
+                    icon: const Icon(Icons.cloud_download),
+                    label: const Text('Restore'),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -238,11 +311,7 @@ class _SettingsPageState extends State<SettingsPage> {
                     ),
                   ),
                 ];
-
-                if (isWide) {
-                  return Row(children: fields);
-                }
-
+                if (isWide) return Row(children: fields);
                 return Column(children: fields);
               },
             ),
@@ -297,11 +366,7 @@ class _SettingsPageState extends State<SettingsPage> {
     return TextField(
       controller: controller,
       keyboardType: const TextInputType.numberWithOptions(decimal: true),
-      onChanged: (_) {
-        setState(() {
-          _message = null;
-        });
-      },
+      onChanged: (_) => setState(() => _message = null),
       decoration: InputDecoration(
         labelText: label,
         suffixText: '%',

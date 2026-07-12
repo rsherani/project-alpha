@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-
   static const background = Color(0xFF0B1020);
 
   static const card = Color(0xFF1A2238);
@@ -13,5 +12,4 @@ class AppColors {
   static const warning = Colors.orange;
 
   static const primary = Colors.blue;
-
 }

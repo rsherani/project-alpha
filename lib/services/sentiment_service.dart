@@ -24,10 +24,6 @@ class SentimentService {
   }
 
   static Map<String, dynamic> report() {
-    return {
-      "score": _score,
-      "sentiment": sentiment,
-      "action": action,
-    };
+    return {"score": _score, "sentiment": sentiment, "action": action};
   }
 }

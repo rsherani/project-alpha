@@ -97,6 +97,7 @@ CoinModel _coin(
     image: '',
     currentPrice: price,
     marketCap: 1000000,
+    totalVolume: 500000,
     priceChange24h: change,
     high24h: price,
     low24h: price,

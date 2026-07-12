@@ -19,18 +19,12 @@ class AlphaCard extends StatelessWidget {
     return Card(
       color: const Color(0xFF1A2238),
       elevation: 4,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Padding(
         padding: const EdgeInsets.all(18),
         child: Row(
           children: [
-            Icon(
-              icon,
-              color: valueColor,
-              size: 34,
-            ),
+            Icon(icon, color: valueColor, size: 34),
             const SizedBox(width: 16),
             Expanded(
               child: Column(
@@ -38,10 +32,7 @@ class AlphaCard extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: const TextStyle(
-                      color: Colors.white70,
-                      fontSize: 15,
-                    ),
+                    style: const TextStyle(color: Colors.white70, fontSize: 15),
                   ),
                   const SizedBox(height: 8),
                   Text(

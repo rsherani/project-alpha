@@ -4,11 +4,7 @@ class SignalCard extends StatelessWidget {
   final String signal;
   final String message;
 
-  const SignalCard({
-    super.key,
-    required this.signal,
-    required this.message,
-  });
+  const SignalCard({super.key, required this.signal, required this.message});
 
   Color get signalColor {
     switch (signal.toUpperCase()) {
@@ -44,9 +40,7 @@ class SignalCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       color: const Color(0xFF1A2238),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
       child: Padding(
         padding: const EdgeInsets.all(20),
         child: Row(
@@ -54,11 +48,7 @@ class SignalCard extends StatelessWidget {
             CircleAvatar(
               radius: 28,
               backgroundColor: signalColor.withValues(alpha: 0.2),
-              child: Icon(
-                signalIcon,
-                color: signalColor,
-                size: 30,
-              ),
+              child: Icon(signalIcon, color: signalColor, size: 30),
             ),
             const SizedBox(width: 18),
             Expanded(
@@ -76,10 +66,7 @@ class SignalCard extends StatelessWidget {
                   const SizedBox(height: 8),
                   Text(
                     message,
-                    style: const TextStyle(
-                      color: Colors.white70,
-                      fontSize: 14,
-                    ),
+                    style: const TextStyle(color: Colors.white70, fontSize: 14),
                   ),
                 ],
               ),

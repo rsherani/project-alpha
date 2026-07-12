@@ -30,26 +30,17 @@ class AlphaControllerService {
         }
       }
 
-      MarketService.updatePrices(
-        btc: btc,
-        eth: eth,
-        bnb: bnb,
-        cake: cake,
-      );
+      MarketService.updatePrices(btc: btc, eth: eth, bnb: bnb, cake: cake);
 
       await AiScoreService.refresh();
     } catch (_) {}
   }
 
-  static Map<String, dynamic> get dashboard =>
-      ProjectAlphaService.dashboard();
+  static Map<String, dynamic> get dashboard => ProjectAlphaService.dashboard();
 
-  static String get signal =>
-      ProjectAlphaService.finalSignal;
+  static String get signal => ProjectAlphaService.finalSignal;
 
-  static String get summary =>
-      ProjectAlphaService.summary;
+  static String get summary => ProjectAlphaService.summary;
 
-  static int get score =>
-      ProjectAlphaService.score;
+  static int get score => ProjectAlphaService.score;
 }

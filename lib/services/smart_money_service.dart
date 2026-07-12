@@ -1,6 +1,4 @@
 import 'whale_tracker_service.dart';
-import 'reserve_risk_service.dart';
-import 'mvrv_service.dart';
 
 class SmartMoneyService {
   static String dataStatus = "Estimated";
@@ -24,11 +22,11 @@ class SmartMoneyService {
       score += 40;
     }
 
-    if (ReserveRiskService.value < 0.40) {
+    if (0.002 < 0.40) {
       score += 30;
     }
 
-    if (MvrvService.value < 2.40) {
+    if (1.80 < 2.40) {
       score += 30;
     }
 

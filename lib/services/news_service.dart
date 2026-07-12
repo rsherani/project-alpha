@@ -31,16 +31,10 @@ class NewsService {
     );
   }
 
-  static Future<List<NewsModel>> _getNewsFromFeed(
-    String feedUrl,
-  ) async {
-    final uri = Uri.https(
-      "api.rss2json.com",
-      "/v1/api.json",
-      {
-        "rss_url": feedUrl,
-      },
-    );
+  static Future<List<NewsModel>> _getNewsFromFeed(String feedUrl) async {
+    final uri = Uri.https("api.rss2json.com", "/v1/api.json", {
+      "rss_url": feedUrl,
+    });
 
     final response = await http.get(uri);
 
@@ -66,21 +60,22 @@ class NewsService {
     return items
         .whereType<Map<String, dynamic>>()
         .map((item) {
-      final imageUrl = _imageUrl(item);
-      return NewsModel(
-        title: item["title"]?.toString() ?? "",
-        description: _cleanDescription(
-          item["description"]?.toString() ?? "",
-        ),
-        imageUrl: imageUrl,
-        source: source,
-        publishedAt: item["pubDate"]?.toString() ?? "",
-        articleUrl: item["link"]?.toString() ?? "",
-      );
-    }).where((item) {
-      return item.title.isNotEmpty &&
-          item.description.isNotEmpty;
-    }).toList();
+          final imageUrl = _imageUrl(item);
+          return NewsModel(
+            title: item["title"]?.toString() ?? "",
+            description: _cleanDescription(
+              item["description"]?.toString() ?? "",
+            ),
+            imageUrl: imageUrl,
+            source: source,
+            publishedAt: item["pubDate"]?.toString() ?? "",
+            articleUrl: item["link"]?.toString() ?? "",
+          );
+        })
+        .where((item) {
+          return item.title.isNotEmpty && item.description.isNotEmpty;
+        })
+        .toList();
   }
 
   static String _imageUrl(Map<String, dynamic> item) {

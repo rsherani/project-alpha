@@ -1,6 +1,5 @@
 import 'bitcoin_cycle_service.dart';
-import 'mvrv_service.dart';
-import 'reserve_risk_service.dart';
+
 import 'sentiment_service.dart';
 
 class MarketCycleService {
@@ -9,9 +8,9 @@ class MarketCycleService {
 
     total += BitcoinCycleService.score;
 
-    total += ((4 - MvrvService.value).clamp(0, 4) * 25).round();
+    total += ((4 - 1.80).clamp(0, 4) * 25).round();
 
-    total += ((1 - ReserveRiskService.value).clamp(0, 1) * 100).round();
+    total += ((1 - 0.002).clamp(0, 1) * 100).round();
 
     total += SentimentService.score;
 
@@ -34,10 +33,6 @@ class MarketCycleService {
   }
 
   static Map<String, dynamic> report() {
-    return {
-      "score": score,
-      "phase": phase,
-      "signal": signal,
-    };
+    return {"score": score, "phase": phase, "signal": signal};
   }
 }

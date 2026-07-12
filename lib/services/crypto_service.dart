@@ -21,18 +21,13 @@ class CryptoService {
         symbol: coin["symbol"] ?? "",
         name: coin["name"] ?? "",
         image: coin["image"] ?? "",
-        currentPrice:
-            (coin["current_price"] as num?)?.toDouble() ?? 0,
-        marketCap:
-            (coin["market_cap"] as num?)?.toDouble() ?? 0,
+        currentPrice: (coin["current_price"] as num?)?.toDouble() ?? 0,
+        marketCap: (coin["market_cap"] as num?)?.toDouble() ?? 0,
+        totalVolume: (coin["total_volume"] as num?)?.toDouble() ?? 0,
         priceChange24h:
-            (coin["price_change_percentage_24h"] as num?)
-                    ?.toDouble() ??
-                0,
-        high24h:
-            (coin["high_24h"] as num?)?.toDouble() ?? 0,
-        low24h:
-            (coin["low_24h"] as num?)?.toDouble() ?? 0,
+            (coin["price_change_percentage_24h"] as num?)?.toDouble() ?? 0,
+        high24h: (coin["high_24h"] as num?)?.toDouble() ?? 0,
+        low24h: (coin["low_24h"] as num?)?.toDouble() ?? 0,
         lastUpdated: coin["last_updated"] ?? "",
       );
     }).toList();

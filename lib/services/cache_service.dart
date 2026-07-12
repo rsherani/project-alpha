@@ -1,10 +1,7 @@
 class CacheService {
   static final Map<String, dynamic> _cache = {};
 
-  static void set(
-    String key,
-    dynamic value,
-  ) {
+  static void set(String key, dynamic value) {
     _cache[key] = value;
   }
 
