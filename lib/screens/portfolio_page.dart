@@ -974,56 +974,59 @@ class _PortfolioPageState extends State<PortfolioPage> {
             )
           : Column(
               children: _transactions.map((transaction) {
-                return Container(
-                  margin: const EdgeInsets.only(bottom: 12),
-                  decoration: BoxDecoration(
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Material(
                     color: AppColors.background,
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: Colors.white12),
-                  ),
-                  child: ExpansionTile(
-                    tilePadding: const EdgeInsets.symmetric(horizontal: 14),
-                    childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
-                    title: Text(
-                      Formatter.dateTime(transaction.dateTime),
-                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    clipBehavior: Clip.antiAlias,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      side: const BorderSide(color: Colors.white12),
                     ),
-                    subtitle: Text(
-                      '${Formatter.inr(transaction.inrDeposit)} -> ${Formatter.usdt(transaction.totalUsdt)}',
-                    ),
-                    trailing: Wrap(
-                      spacing: 4,
+                    child: ExpansionTile(
+                      tilePadding: const EdgeInsets.symmetric(horizontal: 14),
+                      childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
+                      title: Text(
+                        Formatter.dateTime(transaction.dateTime),
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      subtitle: Text(
+                        '${Formatter.inr(transaction.inrDeposit)} -> ${Formatter.usdt(transaction.totalUsdt)}',
+                      ),
+                      trailing: Wrap(
+                        spacing: 4,
+                        children: [
+                          IconButton(
+                            tooltip: 'Edit DCA entry',
+                            onPressed: () => _startEdit(transaction),
+                            icon: const Icon(Icons.edit),
+                          ),
+                          IconButton(
+                            tooltip: 'Delete DCA entry',
+                            onPressed: () => _confirmDelete(transaction),
+                            icon: const Icon(Icons.delete_outline),
+                          ),
+                        ],
+                      ),
                       children: [
-                        IconButton(
-                          tooltip: 'Edit DCA entry',
-                          onPressed: () => _startEdit(transaction),
-                          icon: const Icon(Icons.edit),
+                        _buildDataRow(
+                          leading: 'USDT Buy Price',
+                          middle: 'INR rate',
+                          trailing: Formatter.inr(transaction.usdtBuyPriceInr),
                         ),
-                        IconButton(
-                          tooltip: 'Delete DCA entry',
-                          onPressed: () => _confirmDelete(transaction),
-                          icon: const Icon(Icons.delete_outline),
-                        ),
+                        const SizedBox(height: 8),
+                        ...DcaService.fixedAllocations.keys.map((symbol) {
+                          final entry = transaction.allocations[symbol]!;
+                          return _buildDataRow(
+                            leading: symbol,
+                            middle:
+                                '${Formatter.usdt(entry.allocatedUsdt)} at ${Formatter.usdtPrice(entry.priceSnapshot)}',
+                            trailing: Formatter.cryptoQuantity(entry.quantity),
+                            color: _coinColor(symbol),
+                          );
+                        }),
                       ],
                     ),
-                    children: [
-                      _buildDataRow(
-                        leading: 'USDT Buy Price',
-                        middle: 'INR rate',
-                        trailing: Formatter.inr(transaction.usdtBuyPriceInr),
-                      ),
-                      const SizedBox(height: 8),
-                      ...DcaService.fixedAllocations.keys.map((symbol) {
-                        final entry = transaction.allocations[symbol]!;
-                        return _buildDataRow(
-                          leading: symbol,
-                          middle:
-                              '${Formatter.usdt(entry.allocatedUsdt)} at ${Formatter.usdtPrice(entry.priceSnapshot)}',
-                          trailing: Formatter.cryptoQuantity(entry.quantity),
-                          color: _coinColor(symbol),
-                        );
-                      }),
-                    ],
                   ),
                 );
               }).toList(),
