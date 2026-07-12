@@ -282,3 +282,324 @@ class PortfolioSnapshot {
     holdings: [],
   );
 }
+
+class ProfitBookingTransaction {
+  final String id;
+  final String symbol;
+  final double quantitySold;
+  final double averageBuyPriceUsed;
+  final double sellPrice;
+  final double usdtInrRate;
+  final double sellValueUsdt;
+  final double sellValueInr;
+  final double realizedProfitLoss;
+  final DateTime dateTime;
+  final String note;
+
+  const ProfitBookingTransaction({
+    required this.id,
+    required this.symbol,
+    required this.quantitySold,
+    required this.averageBuyPriceUsed,
+    required this.sellPrice,
+    required this.usdtInrRate,
+    required this.sellValueUsdt,
+    required this.sellValueInr,
+    required this.realizedProfitLoss,
+    required this.dateTime,
+    this.note = '',
+  });
+
+  factory ProfitBookingTransaction.fromJson(Map<String, dynamic> json) {
+    return ProfitBookingTransaction(
+      id: json['id']?.toString() ?? '',
+      symbol: json['symbol']?.toString().toUpperCase() ?? '',
+      quantitySold: (json['quantitySold'] as num?)?.toDouble() ?? 0,
+      averageBuyPriceUsed:
+          (json['averageBuyPriceUsed'] as num?)?.toDouble() ?? 0,
+      sellPrice: (json['sellPrice'] as num?)?.toDouble() ?? 0,
+      usdtInrRate: (json['usdtInrRate'] as num?)?.toDouble() ?? 0,
+      sellValueUsdt: (json['sellValueUsdt'] as num?)?.toDouble() ?? 0,
+      sellValueInr: (json['sellValueInr'] as num?)?.toDouble() ?? 0,
+      realizedProfitLoss: (json['realizedProfitLoss'] as num?)?.toDouble() ?? 0,
+      dateTime:
+          DateTime.tryParse(json['dateTime']?.toString() ?? '') ??
+          DateTime.fromMillisecondsSinceEpoch(0),
+      note: json['note']?.toString() ?? '',
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'symbol': symbol,
+      'quantitySold': quantitySold,
+      'averageBuyPriceUsed': averageBuyPriceUsed,
+      'sellPrice': sellPrice,
+      'usdtInrRate': usdtInrRate,
+      'sellValueUsdt': sellValueUsdt,
+      'sellValueInr': sellValueInr,
+      'realizedProfitLoss': realizedProfitLoss,
+      'dateTime': dateTime.toIso8601String(),
+      'note': note,
+    };
+  }
+
+  ProfitBookingTransaction copyWith({
+    String? id,
+    String? symbol,
+    double? quantitySold,
+    double? averageBuyPriceUsed,
+    double? sellPrice,
+    double? usdtInrRate,
+    double? sellValueUsdt,
+    double? sellValueInr,
+    double? realizedProfitLoss,
+    DateTime? dateTime,
+    String? note,
+  }) {
+    return ProfitBookingTransaction(
+      id: id ?? this.id,
+      symbol: symbol ?? this.symbol,
+      quantitySold: quantitySold ?? this.quantitySold,
+      averageBuyPriceUsed: averageBuyPriceUsed ?? this.averageBuyPriceUsed,
+      sellPrice: sellPrice ?? this.sellPrice,
+      usdtInrRate: usdtInrRate ?? this.usdtInrRate,
+      sellValueUsdt: sellValueUsdt ?? this.sellValueUsdt,
+      sellValueInr: sellValueInr ?? this.sellValueInr,
+      realizedProfitLoss: realizedProfitLoss ?? this.realizedProfitLoss,
+      dateTime: dateTime ?? this.dateTime,
+      note: note ?? this.note,
+    );
+  }
+}
+
+class ProfitBookingSettings {
+  final double sellPercent40To75;
+  final double sellPercent75To120;
+  final double sellPercent120To200;
+  final double sellPercentAbove200;
+
+  const ProfitBookingSettings({
+    required this.sellPercent40To75,
+    required this.sellPercent75To120,
+    required this.sellPercent120To200,
+    required this.sellPercentAbove200,
+  });
+
+  const ProfitBookingSettings.defaults()
+    : sellPercent40To75 = 10,
+      sellPercent75To120 = 15,
+      sellPercent120To200 = 20,
+      sellPercentAbove200 = 25;
+
+  factory ProfitBookingSettings.fromJson(Map<String, dynamic> json) {
+    const defaults = ProfitBookingSettings.defaults();
+
+    return ProfitBookingSettings(
+      sellPercent40To75:
+          (json['sellPercent40To75'] as num?)?.toDouble() ??
+          defaults.sellPercent40To75,
+      sellPercent75To120:
+          (json['sellPercent75To120'] as num?)?.toDouble() ??
+          defaults.sellPercent75To120,
+      sellPercent120To200:
+          (json['sellPercent120To200'] as num?)?.toDouble() ??
+          defaults.sellPercent120To200,
+      sellPercentAbove200:
+          (json['sellPercentAbove200'] as num?)?.toDouble() ??
+          defaults.sellPercentAbove200,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'sellPercent40To75': sellPercent40To75,
+      'sellPercent75To120': sellPercent75To120,
+      'sellPercent120To200': sellPercent120To200,
+      'sellPercentAbove200': sellPercentAbove200,
+    };
+  }
+
+  ProfitBookingSettings copyWith({
+    double? sellPercent40To75,
+    double? sellPercent75To120,
+    double? sellPercent120To200,
+    double? sellPercentAbove200,
+  }) {
+    return ProfitBookingSettings(
+      sellPercent40To75: sellPercent40To75 ?? this.sellPercent40To75,
+      sellPercent75To120: sellPercent75To120 ?? this.sellPercent75To120,
+      sellPercent120To200: sellPercent120To200 ?? this.sellPercent120To200,
+      sellPercentAbove200: sellPercentAbove200 ?? this.sellPercentAbove200,
+    );
+  }
+}
+
+class ProfitBookingStageDecision {
+  final String signal;
+  final double suggestedSellPercentage;
+  final String action;
+
+  const ProfitBookingStageDecision({
+    required this.signal,
+    required this.suggestedSellPercentage,
+    required this.action,
+  });
+}
+
+class ExitSignalDecision {
+  final String signal;
+  final String riskLevel;
+  final double suggestedSellPercentage;
+  final String explanationHi;
+  final int confidence;
+
+  const ExitSignalDecision({
+    required this.signal,
+    required this.riskLevel,
+    required this.suggestedSellPercentage,
+    required this.explanationHi,
+    required this.confidence,
+  });
+}
+
+class ProfitBookingPreview {
+  final ProfitBookingTransaction transaction;
+  final double averageBuyCost;
+  final double remainingQuantity;
+  final double remainingInvestment;
+  final double updatedAllocationPercentage;
+
+  const ProfitBookingPreview({
+    required this.transaction,
+    required this.averageBuyCost,
+    required this.remainingQuantity,
+    required this.remainingInvestment,
+    required this.updatedAllocationPercentage,
+  });
+}
+
+class CoinExitRecommendation {
+  final String symbol;
+  final double totalQuantity;
+  final double averageBuyPrice;
+  final double currentPrice;
+  final double currentValue;
+  final double unrealizedProfitLoss;
+  final double roiPercentage;
+  final double quantityAlreadySold;
+  final double remainingQuantity;
+  final double realizedProfit;
+  final double suggestedSellQuantity;
+  final double suggestedSellPercentage;
+  final String suggestedAction;
+  final double remainingInvestment;
+  final double currentAllocationPercentage;
+  final double allocationDeviationPercentage;
+
+  const CoinExitRecommendation({
+    required this.symbol,
+    required this.totalQuantity,
+    required this.averageBuyPrice,
+    required this.currentPrice,
+    required this.currentValue,
+    required this.unrealizedProfitLoss,
+    required this.roiPercentage,
+    required this.quantityAlreadySold,
+    required this.remainingQuantity,
+    required this.realizedProfit,
+    required this.suggestedSellQuantity,
+    required this.suggestedSellPercentage,
+    required this.suggestedAction,
+    required this.remainingInvestment,
+    required this.currentAllocationPercentage,
+    required this.allocationDeviationPercentage,
+  });
+}
+
+class ExitPortfolioSummary {
+  final double totalInvestment;
+  final double currentValue;
+  final double unrealizedProfit;
+  final double realizedProfit;
+  final double totalCombinedProfit;
+  final double portfolioRoiPercentage;
+  final double totalBookedAmount;
+  final double remainingPortfolioValue;
+  final String currentPortfolioRiskLevel;
+
+  const ExitPortfolioSummary({
+    required this.totalInvestment,
+    required this.currentValue,
+    required this.unrealizedProfit,
+    required this.realizedProfit,
+    required this.totalCombinedProfit,
+    required this.portfolioRoiPercentage,
+    required this.totalBookedAmount,
+    required this.remainingPortfolioValue,
+    required this.currentPortfolioRiskLevel,
+  });
+
+  static const empty = ExitPortfolioSummary(
+    totalInvestment: 0,
+    currentValue: 0,
+    unrealizedProfit: 0,
+    realizedProfit: 0,
+    totalCombinedProfit: 0,
+    portfolioRoiPercentage: 0,
+    totalBookedAmount: 0,
+    remainingPortfolioValue: 0,
+    currentPortfolioRiskLevel: 'LOW',
+  );
+}
+
+class ExitDataSourceStatus {
+  final String metric;
+  final String source;
+  final DateTime? lastUpdated;
+  final String status;
+  final String note;
+
+  const ExitDataSourceStatus({
+    required this.metric,
+    required this.source,
+    required this.lastUpdated,
+    required this.status,
+    required this.note,
+  });
+}
+
+class ExitStrategySnapshot {
+  final ExitPortfolioSummary summary;
+  final ExitSignalDecision signalDecision;
+  final List<CoinExitRecommendation> recommendations;
+  final List<ProfitBookingTransaction> transactions;
+  final List<ExitDataSourceStatus> sourceStatuses;
+  final String nextExitTarget;
+
+  const ExitStrategySnapshot({
+    required this.summary,
+    required this.signalDecision,
+    required this.recommendations,
+    required this.transactions,
+    required this.sourceStatuses,
+    required this.nextExitTarget,
+  });
+
+  static const empty = ExitStrategySnapshot(
+    summary: ExitPortfolioSummary.empty,
+    signalDecision: ExitSignalDecision(
+      signal: 'HOLD',
+      riskLevel: 'LOW',
+      suggestedSellPercentage: 0,
+      explanationHi:
+          'Portfolio data load hone ke baad exit signal calculate hoga.',
+      confidence: 0,
+    ),
+    recommendations: [],
+    transactions: [],
+    sourceStatuses: [],
+    nextExitTarget: 'Add DCA entries to calculate exit targets.',
+  );
+}

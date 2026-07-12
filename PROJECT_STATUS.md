@@ -309,6 +309,93 @@ Remaining limitations:
 - Current portfolio values are denominated in USDT while total deposited capital is also shown in INR.
 - Historical edits keep the original verified price snapshot instead of replacing it with a new live market snapshot.
 
+## Profit Booking + Exit Strategy Engine Result
+
+Built on branch: `codex/profit-booking-exit-engine`
+
+Built:
+
+- Reused the existing Portfolio page and added Exit Strategy Summary, Current Exit Signal, Portfolio Risk Meter, Coin-wise Exit Recommendations, Suggested Sell Quantities, Profit Booking Calculator, Realized Profit Summary, Profit Booking History, Remaining Holdings, and Next Exit Target sections.
+- Reused the existing `ProfitBookingService` instead of creating a duplicate exit service.
+- Added manual profit-booking transactions with confirmation before save. The app never executes or stores an automatic sell from advisory suggestions.
+- Added edit and delete support for profit-booking transactions. Delete uses confirmation and never modifies DCA entries silently.
+- Added configurable profit-booking stage percentages in the existing Settings page.
+- Reused existing live CoinGecko portfolio prices and existing AI decision inputs where available.
+- Exit source rows clearly label Live, Cached, Estimated, and Unavailable inputs. Smart Money, Bitcoin Cycle, MVRV, and Reserve Risk are marked as model estimates when no reliable live source is connected.
+- Preserved the existing Portfolio/DCA engine, bottom navigation, dark Project Alpha UI, and persistent shared-preferences JSON storage.
+
+Storage method used:
+
+- Reused `lib/services/storage_service.dart`.
+- Profit booking transactions are stored as JSON under `ProfitBookingService.profitBookingStorageKey`: `portfolio_profit_booking_transactions_v1`.
+- Profit booking settings are stored as JSON under `ProfitBookingService.exitSettingsStorageKey`: `portfolio_exit_settings_v1`.
+- Existing DCA storage remains unchanged under `portfolio_dca_transactions_v1`.
+
+Calculation formulas:
+
+- Sell Value USDT = Quantity Sold * Sell Price.
+- Sell Value INR = Sell Value USDT * USDT/INR Rate.
+- Average Buy Cost = Quantity Sold * Average Buy Price Used.
+- Realized Profit/Loss = Sell Value USDT - Average Buy Cost.
+- Quantity Already Sold = sum of saved profit-booking quantities per coin.
+- Remaining Quantity = Total DCA Quantity - Quantity Already Sold.
+- Remaining Investment = Remaining Quantity * Average Buy Price.
+- Remaining Current Value = Remaining Quantity * Current Price.
+- Unrealized Profit/Loss = Remaining Current Value - Remaining Investment.
+- Coin ROI % = Unrealized Profit/Loss / Remaining Investment * 100.
+- Total Combined Profit = Realized Profit + Unrealized Profit.
+- Portfolio ROI % = Total Combined Profit / Total USDT Purchased * 100.
+- Current Allocation % = Remaining Coin Value / Remaining Portfolio Value * 100.
+
+Signal logic:
+
+- Base ROI stages use Settings values with defaults: below 20% HOLD, 20% to 40% WATCH, 40% to 75% sell 10%, 75% to 120% sell 15%, 120% to 200% sell 20%, above 200% sell 25%.
+- Risk adjustment uses Portfolio ROI, max coin ROI, AI Score, Fear & Greed, BTC dominance, market trend score, Bitcoin Cycle estimate, Smart Money estimate, and allocation deviation.
+- Supported signals are HOLD, WATCH, PARTIAL SELL, STRONG PROFIT BOOKING, REDUCE RISK, and EXIT.
+- Severe risk pressure with available profit escalates to EXIT, but all outputs remain advisory and require manual confirmation.
+- Every signal includes a short Hindi/Hinglish explanation.
+
+Files changed for Profit Booking/Exit functionality:
+
+- `lib/models/portfolio_model.dart`
+- `lib/screens/portfolio_page.dart`
+- `lib/screens/settings_page.dart`
+- `lib/services/profit_booking_service.dart`
+- `test/profit_booking_service_test.dart`
+- `PROJECT_STATUS.md`
+
+Tests added:
+
+- Realized profit calculation.
+- Remaining quantity calculation.
+- Partial sell calculation.
+- Multiple sell transaction aggregation.
+- Edit transaction recalculation.
+- Delete transaction recalculation.
+- Oversell prevention.
+- ROI-based stage calculation.
+- Risk-adjusted signal calculation.
+- Suggested sell percentage.
+- Remaining portfolio value.
+- Invalid input handling.
+- Persistent JSON serialization/deserialization.
+- No automatic sell execution.
+
+Current status:
+
+- `dart format` on mission-related Dart files passes.
+- `flutter analyze` passes with no issues.
+- `flutter test` passes with 25 tests.
+- `flutter run -d chrome` launched and attached to Chrome at `http://localhost:53609`.
+- Chrome smoke verification confirmed the Project Alpha app title through Chrome DevTools Protocol, sent bottom-navigation clicks for Home, Portfolio, News, AI, Settings, and back to Portfolio, and runtime logs showed no assertions or exceptions.
+- Network-free tests verify profit-booking calculation, manual-save transaction models, edit/delete recalculation, oversell prevention, settings-driven stages, JSON persistence, and advisory-only behavior.
+
+Remaining limitations:
+
+- Automated screenshot capture from the Flutter Chrome canvas was unstable in this sandbox, so the Chrome pass used DevTools title/navigation smoke checks plus runtime log scans.
+- Profit booking is advisory only; the user must manually sell externally and then save the transaction.
+- MVRV, Reserve Risk, Smart Money, and Bitcoin Cycle remain Project Alpha model estimates unless a reliable live source is connected later.
+
 ## Recommended Next Steps
 
 - Decide whether `ProjectAlphaService` should be moved from `lib/screens` to `lib/services` in a future cleanup.
