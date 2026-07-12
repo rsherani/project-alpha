@@ -396,6 +396,108 @@ Remaining limitations:
 - Profit booking is advisory only; the user must manually sell externally and then save the transaction.
 - MVRV, Reserve Risk, Smart Money, and Bitcoin Cycle remain Project Alpha model estimates unless a reliable live source is connected later.
 
+## Reports + Analytics Dashboard Result
+
+Built on branch: `codex/reports-analytics-dashboard`
+
+Built:
+
+- Added a new Reports tab to the existing bottom navigation between Portfolio and News.
+- Reused the existing DCA transactions, profit-booking transactions, fixed allocation model, storage keys, formatter, theme colors, AI decision engine, CoinGecko market data, and profit-booking exit logic.
+- Upgraded the existing `AnalyticsService` into the shared Reports calculation layer while preserving its existing event logging API.
+- Added a complete Reports + Analytics screen with Executive Summary, Portfolio Growth Chart, Monthly DCA Performance, Coin Performance, Allocation Analytics, Profit Booking Analytics, DCA History Analytics, AI + Risk Summary, Best/Worst Performance, and Export-ready Summary.
+- Added All Time, 1 Month, 3 Months, 6 Months, 1 Year, and Custom date range filters. The selected filter is applied consistently to DCA entries, sell entries, cards, tables, and charts.
+- Added empty, insufficient-data, unavailable-price, live, cached, estimated, and planned states.
+- Export is shown as planned only. No fake PDF or Excel buttons were added.
+- No automatic trading, selling, or rebalancing action is performed.
+
+Chart approach:
+
+- No new chart dependency was added.
+- Portfolio Growth uses a custom Flutter `CustomPainter`.
+- Monthly DCA trend uses a lightweight custom bar painter.
+- Historical chart points are based only on stored DCA price snapshots and are labeled Estimated.
+- Latest current-value calculations use verified Live or Cached prices when available.
+- If current prices are unavailable, Reports does not present fake current portfolio value, unrealized profit, ROI, or current allocation values.
+
+Analytics formulas:
+
+- Total INR invested = sum of filtered DCA INR deposits.
+- Total USDT purchased = sum of filtered DCA total USDT.
+- Current portfolio value = remaining filtered holdings quantity * verified current price.
+- Realized profit = sum of filtered profit-booking realized profit/loss.
+- Unrealized profit = remaining current value - remaining cost basis.
+- Total combined profit = realized profit + unrealized profit.
+- Portfolio ROI % = total combined profit / filtered total USDT purchased * 100.
+- Coin total invested = sum of DCA allocated USDT for that coin.
+- Coin average buy price = total invested / total quantity.
+- Coin remaining quantity = total DCA quantity - manually recorded sold quantity.
+- Coin ROI % = (realized profit + unrealized profit) / coin total invested * 100.
+- Current allocation % = coin current value / total current value * 100.
+- Allocation difference = current allocation % - fixed target allocation %.
+- Monthly DCA value = month transactions valued using the latest stored DCA price snapshot for that month, labeled Estimated.
+- Average DCA interval = average day gap between sorted DCA entry dates.
+
+Storage and data sources:
+
+- DCA data: `PortfolioService.dcaStorageKey`, `portfolio_dca_transactions_v1`.
+- Profit-booking data: `ProfitBookingService.profitBookingStorageKey`, `portfolio_profit_booking_transactions_v1`.
+- Price cache: `PortfolioService.priceCacheKey`, `portfolio_price_cache_v1`.
+- Live/cached price source: CoinGecko Markets through the existing `CryptoService`.
+- AI/risk source: existing `DecisionEngineService` and `ProfitBookingService`.
+
+Files changed for Reports functionality:
+
+- `lib/app/navigation_page.dart`
+- `lib/screens/portfolio_page.dart`
+- `lib/screens/reports_page.dart`
+- `lib/services/analytics_service.dart`
+- `lib/services/portfolio_service.dart`
+- `test/reports_analytics_service_test.dart`
+- `PROJECT_STATUS.md`
+
+Tests added:
+
+- Total investment aggregation.
+- Current portfolio value.
+- Realized profit aggregation.
+- Unrealized profit aggregation.
+- Total combined profit.
+- ROI calculation.
+- Monthly DCA grouping.
+- Coin-wise performance.
+- Allocation percentage.
+- Target allocation difference.
+- Best/worst coin calculation.
+- Date range filtering.
+- Average deposit calculation.
+- Average DCA interval.
+- Profit-booking analytics.
+- Empty portfolio handling.
+- Missing current price handling.
+- JSON data compatibility.
+- No fake-data fallback.
+- No automatic trading action.
+- Export summary marked planned with no fake export action.
+
+Current status:
+
+- `dart format` on mission-related Dart files was run through the Flutter SDK Dart binary with a project-local `APPDATA` workaround. The formatter reported success for the changed files, while also warning that it could not read the global `flutter_lints` cache file under `AppData\Local`.
+- `flutter analyze` passes with no issues.
+- `flutter test` passes with 46 tests.
+- `flutter build web` passes.
+- Chrome was launched once to the local Reports build URL as requested.
+- The Flutter debug web-server path crashed inside Flutter DWDS startup before serving the app, so verification used a production web build served locally instead.
+- The controlled in-app browser could not open localhost URLs in this sandbox (`ERR_BLOCKED_BY_CLIENT` for `localhost`/`127.0.0.1`), so automated click-through verification of the Chrome tab could not be completed here.
+- The local production build server returned HTTP 200 after the static server path handling was corrected.
+
+Remaining limitations:
+
+- Browser interaction verification for Home, Portfolio/DCA, Profit Booking, Reports, News, AI, and Settings could not be completed through the automation surface because localhost navigation was blocked in the controlled browser and the launched Chrome window did not expose an inspectable title.
+- Historical month-end values are not true external month-end market prices. They use stored DCA price snapshots and are labeled Estimated.
+- Export is prepared as a clean summary view only; PDF/Excel generation remains planned.
+- Scratch verification logs under `.codex_run` could not be cleaned automatically because the cleanup command was rejected by the approval layer.
+
 ## Recommended Next Steps
 
 - Decide whether `ProjectAlphaService` should be moved from `lib/screens` to `lib/services` in a future cleanup.

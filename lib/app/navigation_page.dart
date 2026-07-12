@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'home_page.dart';
 import '../screens/portfolio_page.dart';
+import '../screens/reports_page.dart';
 import '../screens/news_page.dart';
 import '../screens/ai_page.dart';
 import '../screens/settings_page.dart';
@@ -19,6 +20,7 @@ class _NavigationPageState extends State<NavigationPage> {
   final List<Widget> pages = const [
     HomePage(),
     PortfolioPage(),
+    ReportsPage(),
     NewsPage(),
     AiPage(),
     SettingsPage(),
@@ -48,6 +50,11 @@ class _NavigationPageState extends State<NavigationPage> {
           BottomNavigationBarItem(
             icon: Icon(Icons.account_balance_wallet),
             label: "Portfolio",
+          ),
+
+          BottomNavigationBarItem(
+            icon: Icon(Icons.analytics),
+            label: "Reports",
           ),
 
           BottomNavigationBarItem(

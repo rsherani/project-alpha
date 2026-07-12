@@ -4,6 +4,7 @@ import 'storage_service.dart';
 
 class PortfolioService {
   static const String dcaStorageKey = 'portfolio_dca_transactions_v1';
+  static const String priceCacheKey = 'portfolio_price_cache_v1';
 
   static final List<PortfolioModel> _portfolio = [];
   static List<DcaTransaction> _dcaTransactions = [];
