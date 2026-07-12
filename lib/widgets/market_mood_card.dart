@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
-
-import '../services/market_mood_service.dart';
+import '../models/ai_score_model.dart';
 
 class MarketMoodCard extends StatelessWidget {
-  const MarketMoodCard({super.key});
+  final AiDecisionResult? result;
+  const MarketMoodCard({super.key, this.result});
 
   @override
   Widget build(BuildContext context) {
-    final data = MarketMoodService.report();
+    final mood = result?.marketMood ?? "Neutral";
+    final rec = result?.signal ?? "HOLD";
+    final score = result?.score ?? 50;
 
     Color color = Colors.red;
-
-    switch (data["recommendation"]) {
+    switch (rec) {
       case "STRONG BUY":
         color = Colors.greenAccent;
         break;
@@ -27,9 +28,7 @@ class MarketMoodCard extends StatelessWidget {
 
     return Card(
       color: const Color(0xFF1A2238),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
       child: Padding(
         padding: const EdgeInsets.all(18),
         child: Column(
@@ -37,21 +36,17 @@ class MarketMoodCard extends StatelessWidget {
           children: [
             const Row(
               children: [
-                Icon(Icons.show_chart,
-                    color: Colors.amberAccent),
+                Icon(Icons.show_chart, color: Colors.amberAccent),
                 SizedBox(width: 10),
                 Text(
                   "MARKET MOOD",
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                 ),
               ],
             ),
             const SizedBox(height: 20),
             Text(
-              data["mood"],
+              mood,
               style: TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
@@ -59,8 +54,8 @@ class MarketMoodCard extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 10),
-            Text("Score : ${data["score"]}/100"),
-            Text("Recommendation : ${data["recommendation"]}"),
+            Text("Score : $score/100"),
+            Text("Recommendation : $rec"),
           ],
         ),
       ),

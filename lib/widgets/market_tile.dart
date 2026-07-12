@@ -5,11 +5,7 @@ class MarketTile extends StatelessWidget {
   final CoinModel coin;
   final VoidCallback? onTap;
 
-  const MarketTile({
-    super.key,
-    required this.coin,
-    this.onTap,
-  });
+  const MarketTile({super.key, required this.coin, this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -18,9 +14,7 @@ class MarketTile extends StatelessWidget {
     return Card(
       color: const Color(0xFF1A2238),
       margin: const EdgeInsets.symmetric(vertical: 6),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
       child: ListTile(
         onTap: onTap,
         leading: CircleAvatar(
@@ -29,30 +23,21 @@ class MarketTile extends StatelessWidget {
         ),
         title: Text(
           coin.name,
-          style: const TextStyle(
-            fontWeight: FontWeight.bold,
-          ),
+          style: const TextStyle(fontWeight: FontWeight.bold),
         ),
-        subtitle: Text(
-          coin.symbol.toUpperCase(),
-        ),
+        subtitle: Text(coin.symbol.toUpperCase()),
         trailing: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             Text(
               "\$${coin.currentPrice.toStringAsFixed(2)}",
-              style: const TextStyle(
-                fontWeight: FontWeight.bold,
-                fontSize: 16,
-              ),
+              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
             ),
             Text(
               "${positive ? "+" : ""}${coin.priceChange24h.toStringAsFixed(2)}%",
               style: TextStyle(
-                color: positive
-                    ? Colors.greenAccent
-                    : Colors.redAccent,
+                color: positive ? Colors.greenAccent : Colors.redAccent,
                 fontWeight: FontWeight.bold,
               ),
             ),

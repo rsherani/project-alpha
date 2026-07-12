@@ -4,15 +4,11 @@ class Helpers {
   Helpers._();
 
   static Color changeColor(double value) {
-    return value >= 0
-        ? Colors.greenAccent
-        : Colors.redAccent;
+    return value >= 0 ? Colors.greenAccent : Colors.redAccent;
   }
 
   static IconData trendIcon(double value) {
-    return value >= 0
-        ? Icons.trending_up
-        : Icons.trending_down;
+    return value >= 0 ? Icons.trending_up : Icons.trending_down;
   }
 
   static String signalFromScore(int score) {

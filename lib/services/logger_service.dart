@@ -25,18 +25,12 @@ class LoggerService {
     debugPrint("[SUCCESS] $message");
   }
 
-  static void api(
-    String method,
-    String url,
-  ) {
+  static void api(String method, String url) {
     if (!enabled) return;
     debugPrint("[API] $method : $url");
   }
 
-  static void exception(
-    Object error, [
-    StackTrace? stackTrace,
-  ]) {
+  static void exception(Object error, [StackTrace? stackTrace]) {
     if (!enabled) return;
     debugPrint("[EXCEPTION] $error");
     if (stackTrace != null) {

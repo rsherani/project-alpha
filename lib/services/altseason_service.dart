@@ -1,7 +1,5 @@
 class AltSeasonService {
-
   static int calculate(double btcDominance) {
-
     if (btcDominance < 45) {
       return 90;
     }

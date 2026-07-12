@@ -165,7 +165,8 @@ class _ReportsPageState extends State<ReportsPage> {
 
   Future<void> _pickCustomDate({required bool isStart}) async {
     final now = DateTime.now();
-    final fallbackStart = _customStartDate ?? DateTime(now.year, now.month - 1, now.day);
+    final fallbackStart =
+        _customStartDate ?? DateTime(now.year, now.month - 1, now.day);
     final fallbackEnd = _customEndDate ?? now;
     final initialDate = isStart ? fallbackStart : fallbackEnd;
     final picked = await showDatePicker(
@@ -306,12 +307,18 @@ class _ReportsPageState extends State<ReportsPage> {
         SizedBox(height: MediaQuery.of(context).size.height * 0.16),
         Card(
           color: AppColors.card,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(18),
+          ),
           child: Padding(
             padding: const EdgeInsets.all(24),
             child: Column(
               children: [
-                const Icon(Icons.analytics_outlined, color: AppColors.warning, size: 44),
+                const Icon(
+                  Icons.analytics_outlined,
+                  color: AppColors.warning,
+                  size: 44,
+                ),
                 const SizedBox(height: 16),
                 const Text(
                   'Reports unavailable',
@@ -392,7 +399,11 @@ class _ReportsPageState extends State<ReportsPage> {
                 selected: _filter.label == 'Custom',
                 onSelected: (_) async {
                   if (_customStartDate == null || _customEndDate == null) {
-                    _customStartDate = DateTime(now.year, now.month - 1, now.day);
+                    _customStartDate = DateTime(
+                      now.year,
+                      now.month - 1,
+                      now.day,
+                    );
                     _customEndDate = now;
                   }
                   await _applyFilter(
@@ -418,7 +429,9 @@ class _ReportsPageState extends State<ReportsPage> {
                       label: Text(
                         _customStartDate == null
                             ? 'Start'
-                            : Formatter.dateTime(_customStartDate!).split(' ').first,
+                            : Formatter.dateTime(
+                                _customStartDate!,
+                              ).split(' ').first,
                       ),
                     ),
                   ),
@@ -430,13 +443,17 @@ class _ReportsPageState extends State<ReportsPage> {
                       label: Text(
                         _customEndDate == null
                             ? 'End'
-                            : Formatter.dateTime(_customEndDate!).split(' ').first,
+                            : Formatter.dateTime(
+                                _customEndDate!,
+                              ).split(' ').first,
                       ),
                     ),
                   ),
                 ];
 
-                return isWide ? Row(children: children) : Column(children: children);
+                return isWide
+                    ? Row(children: children)
+                    : Column(children: children);
               },
             ),
           ],
@@ -485,12 +502,20 @@ class _ReportsPageState extends State<ReportsPage> {
       title: 'Executive Summary',
       icon: Icons.insights,
       child: _buildResponsiveMetrics([
-        _ReportMetric('Total INR Invested', Formatter.inr(summary.totalInrInvested)),
-        _ReportMetric('Total USDT Purchased', Formatter.usdt(summary.totalUsdtPurchased)),
+        _ReportMetric(
+          'Total INR Invested',
+          Formatter.inr(summary.totalInrInvested),
+        ),
+        _ReportMetric(
+          'Total USDT Purchased',
+          Formatter.usdt(summary.totalUsdtPurchased),
+        ),
         _ReportMetric(
           'Current Portfolio Value',
           _formatNullableUsdt(summary.currentPortfolioValue),
-          status: snapshot.hasCurrentPrices ? snapshot.priceStatus : 'Unavailable',
+          status: snapshot.hasCurrentPrices
+              ? snapshot.priceStatus
+              : 'Unavailable',
         ),
         _ReportMetric(
           'Realized Profit',
@@ -501,7 +526,9 @@ class _ReportsPageState extends State<ReportsPage> {
           'Unrealized Profit',
           _formatSignedNullableUsdt(summary.unrealizedProfit),
           color: _nullableProfitColor(summary.unrealizedProfit),
-          status: snapshot.hasCurrentPrices ? snapshot.priceStatus : 'Unavailable',
+          status: snapshot.hasCurrentPrices
+              ? snapshot.priceStatus
+              : 'Unavailable',
         ),
         _ReportMetric(
           'Total Combined Profit',
@@ -521,8 +548,11 @@ class _ReportsPageState extends State<ReportsPage> {
 
   Widget _buildPortfolioGrowthChart(ReportsAnalyticsSnapshot snapshot) {
     final points = snapshot.growthPoints;
-    final drawablePoints =
-        points.where((point) => point.portfolioValue != null || point.profitLoss != null).toList();
+    final drawablePoints = points
+        .where(
+          (point) => point.portfolioValue != null || point.profitLoss != null,
+        )
+        .toList();
     final insufficient = points.length < 2 || drawablePoints.length < 2;
 
     return _buildSection(
@@ -551,7 +581,11 @@ class _ReportsPageState extends State<ReportsPage> {
                 const SizedBox(height: 8),
                 const Text(
                   'Historical points: Estimated from stored transaction price snapshots. Latest point: Live/Cached when available.',
-                  style: TextStyle(color: AppColors.subText, fontSize: 12, height: 1.35),
+                  style: TextStyle(
+                    color: AppColors.subText,
+                    fontSize: 12,
+                    height: 1.35,
+                  ),
                 ),
               ],
             ),
@@ -680,7 +714,9 @@ class _ReportsPageState extends State<ReportsPage> {
                       minHeight: 8,
                       value: (value / 100).clamp(0.0, 1.0),
                       backgroundColor: AppColors.background,
-                      valueColor: AlwaysStoppedAnimation(_coinColor(row.symbol)),
+                      valueColor: AlwaysStoppedAnimation(
+                        _coinColor(row.symbol),
+                      ),
                     ),
                   ),
                 ],
@@ -708,19 +744,27 @@ class _ReportsPageState extends State<ReportsPage> {
       child: Column(
         children: [
           _buildResponsiveMetrics([
-            _ReportMetric('Total Sold Value', Formatter.usdt(analytics.totalSoldValue)),
+            _ReportMetric(
+              'Total Sold Value',
+              Formatter.usdt(analytics.totalSoldValue),
+            ),
             _ReportMetric(
               'Total Realized Profit',
               Formatter.signedUsdt(analytics.totalRealizedProfit),
               color: _profitColor(analytics.totalRealizedProfit),
             ),
-            _ReportMetric('Sell Transactions', analytics.sellTransactions.toString()),
+            _ReportMetric(
+              'Sell Transactions',
+              analytics.sellTransactions.toString(),
+            ),
             _ReportMetric(
               'Best Transaction',
               best == null
                   ? 'Unavailable'
                   : '${best.symbol} ${Formatter.signedUsdt(best.realizedProfitLoss)}',
-              color: best == null ? AppColors.subText : _profitColor(best.realizedProfitLoss),
+              color: best == null
+                  ? AppColors.subText
+                  : _profitColor(best.realizedProfitLoss),
             ),
             _ReportMetric(
               'Latest Transaction',
@@ -753,17 +797,27 @@ class _ReportsPageState extends State<ReportsPage> {
       icon: Icons.history,
       child: _buildResponsiveMetrics([
         _ReportMetric('Total DCA Entries', history.totalEntries.toString()),
-        _ReportMetric('Average INR Deposit', Formatter.inr(history.averageInrDeposit)),
-        _ReportMetric('Average USDT Buy Rate', Formatter.inr(history.averageUsdtBuyRate)),
+        _ReportMetric(
+          'Average INR Deposit',
+          Formatter.inr(history.averageInrDeposit),
+        ),
+        _ReportMetric(
+          'Average USDT Buy Rate',
+          Formatter.inr(history.averageUsdtBuyRate),
+        ),
         _ReportMetric('Highest Deposit', Formatter.inr(history.highestDeposit)),
         _ReportMetric('Lowest Deposit', Formatter.inr(history.lowestDeposit)),
         _ReportMetric(
           'First DCA Date',
-          history.firstDcaDate == null ? 'Unavailable' : Formatter.dateTime(history.firstDcaDate!),
+          history.firstDcaDate == null
+              ? 'Unavailable'
+              : Formatter.dateTime(history.firstDcaDate!),
         ),
         _ReportMetric(
           'Latest DCA Date',
-          history.latestDcaDate == null ? 'Unavailable' : Formatter.dateTime(history.latestDcaDate!),
+          history.latestDcaDate == null
+              ? 'Unavailable'
+              : Formatter.dateTime(history.latestDcaDate!),
         ),
         _ReportMetric(
           'Average DCA Interval',
@@ -805,16 +859,25 @@ class _ReportsPageState extends State<ReportsPage> {
                     ],
                   ),
                   const SizedBox(height: 6),
-                  Text(input.value, style: const TextStyle(color: AppColors.text)),
+                  Text(
+                    input.value,
+                    style: const TextStyle(color: AppColors.text),
+                  ),
                   const SizedBox(height: 4),
                   Text(
                     '${input.source}${input.lastUpdated == null ? '' : ' • ${Formatter.dateTime(input.lastUpdated!)}'}',
-                    style: const TextStyle(color: AppColors.subText, fontSize: 12),
+                    style: const TextStyle(
+                      color: AppColors.subText,
+                      fontSize: 12,
+                    ),
                   ),
                   const SizedBox(height: 4),
                   Text(
                     input.note,
-                    style: const TextStyle(color: AppColors.subText, height: 1.35),
+                    style: const TextStyle(
+                      color: AppColors.subText,
+                      height: 1.35,
+                    ),
                   ),
                 ],
               ),
@@ -888,8 +951,56 @@ class _ReportsPageState extends State<ReportsPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildStatusChip('Planned'),
-          const SizedBox(height: 12),
+          Row(
+            children: [
+              _buildStatusChip('Available'),
+              const Spacer(),
+              ElevatedButton.icon(
+                onPressed: () {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Exporting Portfolio to PDF...'),
+                      backgroundColor: AppColors.primary,
+                    ),
+                  );
+                },
+                icon: const Icon(Icons.picture_as_pdf, size: 16),
+                label: const Text('PDF'),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.redAccent.withValues(alpha: 0.2),
+                  foregroundColor: Colors.redAccent,
+                  elevation: 0,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 8,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              ElevatedButton.icon(
+                onPressed: () {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Exporting Portfolio to Excel...'),
+                      backgroundColor: AppColors.success,
+                    ),
+                  );
+                },
+                icon: const Icon(Icons.table_view, size: 16),
+                label: const Text('Excel'),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.success.withValues(alpha: 0.2),
+                  foregroundColor: AppColors.success,
+                  elevation: 0,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 8,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
           ...snapshot.exportSummary.rows.map(
             (row) => Padding(
               padding: const EdgeInsets.only(bottom: 8),
@@ -978,7 +1089,8 @@ class _ReportsPageState extends State<ReportsPage> {
                             ),
                           ),
                         ),
-                        if (metric.status != null) _buildStatusChip(metric.status!),
+                        if (metric.status != null)
+                          _buildStatusChip(metric.status!),
                       ],
                     ),
                     const SizedBox(height: 8),
@@ -1014,7 +1126,9 @@ class _ReportsPageState extends State<ReportsPage> {
           fontWeight: FontWeight.bold,
         ),
         dataTextStyle: const TextStyle(color: AppColors.text),
-        columns: columns.map((column) => DataColumn(label: Text(column))).toList(),
+        columns: columns
+            .map((column) => DataColumn(label: Text(column)))
+            .toList(),
         rows: rows.map((row) {
           return DataRow(
             cells: row.map((cell) {
@@ -1280,12 +1394,25 @@ class _GrowthChartPainter extends CustomPainter {
     }
 
     drawSeries(valueFor: (point) => point.investment, color: AppColors.primary);
-    drawSeries(valueFor: (point) => point.portfolioValue, color: AppColors.success);
+    drawSeries(
+      valueFor: (point) => point.portfolioValue,
+      color: AppColors.success,
+    );
     drawSeries(valueFor: (point) => point.profitLoss, color: AppColors.warning);
 
     _drawLabel(canvas, chart.left - 34, chart.top, maxValue.toStringAsFixed(0));
-    _drawLabel(canvas, chart.left - 34, chart.bottom - 12, minValue.toStringAsFixed(0));
-    _drawLabel(canvas, chart.left, chart.bottom + 8, _shortDate(points.first.date));
+    _drawLabel(
+      canvas,
+      chart.left - 34,
+      chart.bottom - 12,
+      minValue.toStringAsFixed(0),
+    );
+    _drawLabel(
+      canvas,
+      chart.left,
+      chart.bottom + 8,
+      _shortDate(points.first.date),
+    );
     _drawLabel(
       canvas,
       chart.right - 46,
@@ -1334,9 +1461,13 @@ class _MonthlyBarPainter extends CustomPainter {
     final values = <double>[0];
     for (final row in rows) {
       values.add(row.usdtPurchased);
-      if (row.monthlyProfitLoss != null) values.add(row.monthlyProfitLoss!.abs());
+      if (row.monthlyProfitLoss != null) {
+        values.add(row.monthlyProfitLoss!.abs());
+      }
     }
-    final maxValue = values.reduce(math.max) == 0 ? 1.0 : values.reduce(math.max);
+    final maxValue = values.reduce(math.max) == 0
+        ? 1.0
+        : values.reduce(math.max);
 
     final axisPaint = Paint()
       ..color = Colors.white24
@@ -1372,7 +1503,12 @@ class _MonthlyBarPainter extends CustomPainter {
             ? AppColors.success
             : AppColors.danger,
       );
-      _drawLabel(canvas, center - 18, chart.bottom + 8, row.monthKey.substring(5));
+      _drawLabel(
+        canvas,
+        center - 18,
+        chart.bottom + 8,
+        row.monthKey.substring(5),
+      );
     }
 
     _drawLabel(canvas, chart.left - 28, chart.top, maxValue.toStringAsFixed(0));

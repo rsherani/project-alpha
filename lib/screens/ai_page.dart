@@ -9,10 +9,13 @@ import '../widgets/bitcoin_cycle_card.dart';
 import '../widgets/risk_radar_card.dart';
 import '../widgets/best_opportunity_card.dart';
 import '../widgets/market_mood_card.dart';
-import '../widgets/mvrv_card.dart';
-import '../widgets/reserve_risk_card.dart';
 import '../widgets/smart_money_card.dart';
-import '../widgets/world_direction_card.dart';
+import '../widgets/worst_performing_card.dart';
+import '../widgets/dca_recommendation_card.dart';
+import '../widgets/profit_booking_card.dart';
+import '../widgets/portfolio_health_card.dart';
+import '../widgets/market_summary_card.dart';
+import '../widgets/ai_report_cards.dart';
 
 class AiPage extends StatefulWidget {
   const AiPage({super.key});
@@ -45,7 +48,9 @@ class _AiPageState extends State<AiPage> {
         future: decisionFuture,
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(child: CircularProgressIndicator());
+            return const Center(
+              child: CircularProgressIndicator(color: Colors.cyanAccent),
+            );
           }
 
           if (snapshot.hasError || !snapshot.hasData) {
@@ -62,45 +67,151 @@ class _AiPageState extends State<AiPage> {
     return RefreshIndicator(
       onRefresh: () async {
         final nextResult = await DecisionEngineService.loadLiveDecision();
-
         if (!mounted) return;
-
         setState(() {
           decisionFuture = Future.value(nextResult);
         });
       },
-      child: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          if (result.isCached) ...[
-            _buildCachedBanner(result),
-            const SizedBox(height: 16),
-          ],
-          AiScoreCard(result: result),
-          const SizedBox(height: 16),
-          AlphaBrainCard(result: result),
-          const SizedBox(height: 16),
-          const WorldDirectionCard(),
-          const SizedBox(height: 16),
-          const MarketMoodCard(),
-          const SizedBox(height: 16),
-          const SmartMoneyCard(),
-          const SizedBox(height: 16),
-          const FearGreedCard(),
-          const SizedBox(height: 16),
-          const BitcoinCycleCard(),
-          const SizedBox(height: 16),
-          const ReserveRiskCard(),
-          const SizedBox(height: 16),
-          const MvrvCard(),
-          const SizedBox(height: 16),
-          const RiskRadarCard(),
-          const SizedBox(height: 16),
-          BestOpportunityCard(result: result),
-          const SizedBox(height: 30),
-        ],
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final isWide = constraints.maxWidth > 800;
+          final isTablet = constraints.maxWidth > 600 && !isWide;
+
+          int crossAxisCount = 1;
+          if (isWide) crossAxisCount = 3;
+          if (isTablet) crossAxisCount = 2;
+
+          return ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              if (result.isCached) ...[
+                _buildCachedBanner(result),
+                const SizedBox(height: 16),
+              ],
+
+              MarketSummaryCard(result: result),
+              const SizedBox(height: 16),
+              Wrap(
+                spacing: 16,
+                runSpacing: 16,
+                children: [
+                  _gridItem(
+                    DailyAiReportCard(result: result),
+                    crossAxisCount,
+                    constraints.maxWidth - 32,
+                  ),
+                  _gridItem(
+                    WeeklyAiReportCard(result: result),
+                    crossAxisCount,
+                    constraints.maxWidth - 32,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+
+              // Top row
+              Wrap(
+                spacing: 16,
+                runSpacing: 16,
+                children: [
+                  _gridItem(
+                    AiScoreCard(result: result),
+                    crossAxisCount,
+                    constraints.maxWidth - 32,
+                  ),
+                  _gridItem(
+                    AlphaBrainCard(result: result),
+                    crossAxisCount,
+                    constraints.maxWidth - 32,
+                  ),
+                  _gridItem(
+                    PortfolioHealthCard(result: result),
+                    crossAxisCount,
+                    constraints.maxWidth - 32,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+
+              // Middle row
+              Wrap(
+                spacing: 16,
+                runSpacing: 16,
+                children: [
+                  _gridItem(
+                    MarketMoodCard(result: result),
+                    crossAxisCount,
+                    constraints.maxWidth - 32,
+                  ),
+                  _gridItem(
+                    SmartMoneyCard(result: result),
+                    crossAxisCount,
+                    constraints.maxWidth - 32,
+                  ),
+                  _gridItem(
+                    FearGreedCard(result: result),
+                    crossAxisCount,
+                    constraints.maxWidth - 32,
+                  ),
+                  _gridItem(
+                    BitcoinCycleCard(result: result),
+                    crossAxisCount,
+                    constraints.maxWidth - 32,
+                  ),
+                  _gridItem(
+                    RiskRadarCard(result: result),
+                    crossAxisCount,
+                    constraints.maxWidth - 32,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+
+              // Recommendations row
+              Wrap(
+                spacing: 16,
+                runSpacing: 16,
+                children: [
+                  _gridItem(
+                    BestOpportunityCard(result: result),
+                    crossAxisCount,
+                    constraints.maxWidth - 32,
+                  ),
+                  _gridItem(
+                    WorstPerformingCard(result: result),
+                    crossAxisCount,
+                    constraints.maxWidth - 32,
+                  ),
+                  _gridItem(
+                    DcaRecommendationCard(result: result),
+                    crossAxisCount,
+                    constraints.maxWidth - 32,
+                  ),
+                  _gridItem(
+                    ProfitBookingCard(result: result),
+                    crossAxisCount,
+                    constraints.maxWidth - 32,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+
+              // Removed fake data cards as per project vision
+              const SizedBox(height: 30),
+            ],
+          );
+        },
       ),
     );
+  }
+
+  Widget _gridItem(Widget child, int count, double totalWidth) {
+    if (count == 1) return SizedBox(width: totalWidth, child: child);
+
+    // Calculate width with spacing
+    double spacing = 16.0;
+    double width = (totalWidth - (spacing * (count - 1))) / count;
+    return SizedBox(width: width, child: child);
   }
 
   Widget _buildCachedBanner(AiDecisionResult result) {

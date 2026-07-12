@@ -22,21 +22,15 @@ class PortfolioChart extends StatelessWidget {
 
     return Card(
       color: const Color(0xFF1A2238),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
       child: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-
             const Text(
               "Portfolio Performance",
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-              ),
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
 
             const SizedBox(height: 20),
@@ -44,34 +38,26 @@ class PortfolioChart extends StatelessWidget {
             LinearProgressIndicator(
               value: progress > 1 ? 1 : progress,
               minHeight: 12,
-              color: isProfit
-                  ? Colors.green
-                  : Colors.red,
+              color: isProfit ? Colors.green : Colors.red,
               backgroundColor: Colors.white12,
             ),
 
             const SizedBox(height: 20),
 
             Row(
-              mainAxisAlignment:
-                  MainAxisAlignment.spaceBetween,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-
                 Column(
                   children: [
                     const Text("Investment"),
-                    Text(
-                      "₹${investment.toStringAsFixed(2)}",
-                    ),
+                    Text("₹${investment.toStringAsFixed(2)}"),
                   ],
                 ),
 
                 Column(
                   children: [
                     const Text("Current"),
-                    Text(
-                      "₹${currentValue.toStringAsFixed(2)}",
-                    ),
+                    Text("₹${currentValue.toStringAsFixed(2)}"),
                   ],
                 ),
 
@@ -81,9 +67,7 @@ class PortfolioChart extends StatelessWidget {
                     Text(
                       "${isProfit ? '+' : ''}₹${profit.toStringAsFixed(2)}",
                       style: TextStyle(
-                        color: isProfit
-                            ? Colors.green
-                            : Colors.red,
+                        color: isProfit ? Colors.green : Colors.red,
                         fontWeight: FontWeight.bold,
                       ),
                     ),

@@ -45,10 +45,7 @@ class _WatchlistPageState extends State<WatchlistPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFF0B1020),
-      appBar: AppBar(
-        title: const Text("Watchlist"),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: const Text("Watchlist"), centerTitle: true),
       body: loading
           ? const LoadingWidget()
           : RefreshIndicator(
@@ -57,9 +54,7 @@ class _WatchlistPageState extends State<WatchlistPage> {
                 padding: const EdgeInsets.all(16),
                 itemCount: coins.length,
                 itemBuilder: (context, index) {
-                  return WatchlistCard(
-                    coin: coins[index],
-                  );
+                  return WatchlistCard(coin: coins[index]);
                 },
               ),
             ),

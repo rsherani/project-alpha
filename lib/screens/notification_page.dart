@@ -34,17 +34,13 @@ class _NotificationPageState extends State<NotificationPage> {
           ? const Center(
               child: Text(
                 "No Notifications",
-                style: TextStyle(
-                  fontSize: 18,
-                  color: Colors.white70,
-                ),
+                style: TextStyle(fontSize: 18, color: Colors.white70),
               ),
             )
           : ListView.separated(
               padding: const EdgeInsets.all(16),
               itemCount: notifications.length,
-              separatorBuilder: (_, _) =>
-                  const SizedBox(height: 12),
+              separatorBuilder: (_, _) => const SizedBox(height: 12),
               itemBuilder: (context, index) {
                 return Card(
                   color: const Color(0xFF1A2238),
@@ -54,16 +50,11 @@ class _NotificationPageState extends State<NotificationPage> {
                   child: ListTile(
                     leading: const CircleAvatar(
                       backgroundColor: Colors.blueAccent,
-                      child: Icon(
-                        Icons.notifications,
-                        color: Colors.white,
-                      ),
+                      child: Icon(Icons.notifications, color: Colors.white),
                     ),
                     title: Text(
                       notifications[index],
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w600,
-                      ),
+                      style: const TextStyle(fontWeight: FontWeight.w600),
                     ),
                     trailing: IconButton(
                       onPressed: () {
@@ -71,10 +62,7 @@ class _NotificationPageState extends State<NotificationPage> {
                           NotificationService.remove(index);
                         });
                       },
-                      icon: const Icon(
-                        Icons.close,
-                        color: Colors.redAccent,
-                      ),
+                      icon: const Icon(Icons.close, color: Colors.redAccent),
                     ),
                   ),
                 );

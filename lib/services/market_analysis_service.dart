@@ -43,9 +43,7 @@ class MarketAnalysisService {
     return "Stay in USDT";
   }
 
-  static bool get isBullish =>
-      AiScoreService.score >= 65;
+  static bool get isBullish => AiScoreService.score >= 65;
 
-  static bool get isBearish =>
-      AiScoreService.score < 50;
+  static bool get isBearish => AiScoreService.score < 50;
 }

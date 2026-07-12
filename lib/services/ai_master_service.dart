@@ -1,4 +1,3 @@
-import 'world_direction_service.dart';
 import 'market_mood_service.dart';
 import 'market_cycle_service.dart';
 import 'smart_money_service.dart';
@@ -10,7 +9,6 @@ import 'profit_booking_service.dart';
 class AiMasterService {
   static Map<String, dynamic> dashboard() {
     return {
-      "worldDirection": WorldDirectionService.report(),
       "marketMood": MarketMoodService.report(),
       "marketCycle": MarketCycleService.report(),
       "smartMoney": SmartMoneyService.report(),
@@ -22,7 +20,7 @@ class AiMasterService {
   }
 
   static String get finalDecision {
-    final score = WorldDirectionService.score;
+    final score = DecisionEngineService.score;
 
     if (score >= 80) {
       return "🟢 STRONG BUY";
@@ -40,7 +38,7 @@ class AiMasterService {
   }
 
   static String get finalMessage {
-    final score = WorldDirectionService.score;
+    final score = DecisionEngineService.score;
 
     if (score >= 80) {
       return "Continue SIP + Aggressive DCA";

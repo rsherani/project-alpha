@@ -22,9 +22,7 @@ class AppTheme {
     cardTheme: CardThemeData(
       color: AppColors.card,
       elevation: 4,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
     ),
 
     dividerColor: AppColors.divider,
@@ -42,12 +40,8 @@ class AppTheme {
         color: AppColors.text,
         fontWeight: FontWeight.bold,
       ),
-      bodyLarge: TextStyle(
-        color: AppColors.text,
-      ),
-      bodyMedium: TextStyle(
-        color: AppColors.subText,
-      ),
+      bodyLarge: TextStyle(color: AppColors.text),
+      bodyMedium: TextStyle(color: AppColors.subText),
     ),
   );
 }

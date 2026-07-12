@@ -24,94 +24,124 @@ class AiScoreCard extends StatelessWidget {
     final String condition =
         decision?.marketMood ?? AiScoreService.marketCondition;
 
-    return Card(
-      color: const Color(0xFF1A2238),
-      elevation: 5,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          children: [
-            const Text(
-              "AI SCORE",
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-            ),
-
-            const SizedBox(height: 20),
-
-            Text(
-              "$score / 100",
-              style: TextStyle(
-                fontSize: 42,
-                fontWeight: FontWeight.bold,
-                color: scoreColor,
-              ),
-            ),
-
-            const SizedBox(height: 12),
-
-            LinearProgressIndicator(
-              value: score / 100,
-              minHeight: 12,
-              borderRadius: BorderRadius.circular(12),
-              color: scoreColor,
-              backgroundColor: Colors.white12,
-            ),
-
-            const SizedBox(height: 20),
-
-            Text(
-              signal,
-              style: TextStyle(
-                fontSize: 22,
-                color: scoreColor,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-
-            const SizedBox(height: 10),
-
-            Text(
-              condition,
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: Colors.white70, fontSize: 15),
-            ),
-
-            if (decision != null) ...[
-              const SizedBox(height: 18),
-              _InfoRow(label: "Confidence", value: "${decision.confidence}%"),
-              _InfoRow(label: "Smart Money", value: decision.smartMoneyView),
-              _InfoRow(
-                label: "Bitcoin Cycle",
-                value: decision.bitcoinCycleView,
-              ),
-              _InfoRow(
-                label: "Best Opportunity",
-                value: decision.bestOpportunity,
-              ),
-              const SizedBox(height: 14),
-              Text(
-                decision.conclusionHi,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 15,
-                  height: 1.4,
-                  fontWeight: FontWeight.w600,
+    return Container(
+      decoration: BoxDecoration(
+        color: const Color(0xFF1A2238),
+        borderRadius: BorderRadius.circular(24),
+        boxShadow: [
+          BoxShadow(
+            color: scoreColor.withValues(alpha: 0.15),
+            blurRadius: 15,
+            spreadRadius: 2,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            children: [
+              const Text(
+                "AI SCORE",
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 1.5,
+                  color: Colors.white70,
                 ),
               ),
-              const SizedBox(height: 16),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  decision.statusMessage,
-                  style: const TextStyle(color: Colors.white70, fontSize: 13),
+              const SizedBox(height: 24),
+              Stack(
+                alignment: Alignment.center,
+                children: [
+                  SizedBox(
+                    width: 140,
+                    height: 140,
+                    child: CircularProgressIndicator(
+                      value: score / 100,
+                      strokeWidth: 10,
+                      backgroundColor: Colors.white12,
+                      color: scoreColor,
+                      strokeCap: StrokeCap.round,
+                    ),
+                  ),
+                  Text(
+                    "$score",
+                    style: TextStyle(
+                      fontSize: 48,
+                      fontWeight: FontWeight.bold,
+                      color: scoreColor,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 24),
+              Text(
+                signal,
+                style: TextStyle(
+                  fontSize: 24,
+                  color: scoreColor,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 1.2,
                 ),
               ),
               const SizedBox(height: 10),
-              ...decision.sources.map((source) => _SourceLine(source: source)),
+              Text(
+                condition,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  color: Colors.white70,
+                  fontSize: 15,
+                  height: 1.4,
+                ),
+              ),
+              if (decision != null) ...[
+                const SizedBox(height: 24),
+                _InfoRow(label: "Confidence", value: "${decision.confidence}%"),
+                _InfoRow(label: "Smart Money", value: decision.smartMoneyView),
+                _InfoRow(
+                  label: "Bitcoin Cycle",
+                  value: decision.bitcoinCycleView,
+                ),
+                _InfoRow(
+                  label: "Best Opportunity",
+                  value: decision.bestOpportunity,
+                ),
+                const SizedBox(height: 20),
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.05),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Text(
+                    decision.conclusionHi,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 15,
+                      height: 1.5,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 20),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    decision.statusMessage,
+                    style: const TextStyle(color: Colors.white60, fontSize: 13),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                ...decision.sources.map(
+                  (source) => _SourceLine(source: source),
+                ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );

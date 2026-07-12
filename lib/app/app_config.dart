@@ -7,11 +7,9 @@ class AppConfig {
 
   static const bool debug = true;
 
-  static const Duration apiTimeout =
-      Duration(seconds: 15);
+  static const Duration apiTimeout = Duration(seconds: 15);
 
-  static const Duration refreshInterval =
-      Duration(minutes: 5);
+  static const Duration refreshInterval = Duration(minutes: 5);
 
   static const String defaultCurrency = "USD";
 

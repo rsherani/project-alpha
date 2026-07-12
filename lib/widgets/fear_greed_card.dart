@@ -1,34 +1,30 @@
 import 'package:flutter/material.dart';
-import '../services/ai_score_service.dart';
+import '../models/ai_score_model.dart';
 
 class FearGreedCard extends StatelessWidget {
-  const FearGreedCard({super.key});
+  final AiDecisionResult? result;
+  const FearGreedCard({super.key, this.result});
 
   @override
   Widget build(BuildContext context) {
-    final double score = AiScoreService.fearGreedScore;
-    final bool unavailable = AiScoreService.fearGreedStatus == "Unavailable";
+    final int score = result?.fearGreed ?? 50;
+    final bool unavailable = result?.fearGreed == null;
 
-    String status;
-    Color color;
+    String status = result?.fearGreedClassification ?? "Neutral";
+    Color color = Colors.amber;
 
     if (unavailable) {
       status = "Data Unavailable";
       color = Colors.orangeAccent;
     } else if (score >= 75) {
-      status = "Extreme Greed";
       color = Colors.redAccent;
     } else if (score >= 60) {
-      status = "Greed";
       color = Colors.orange;
     } else if (score >= 45) {
-      status = "Neutral";
       color = Colors.amber;
     } else if (score >= 25) {
-      status = "Fear";
       color = Colors.lightGreen;
     } else {
-      status = "Extreme Fear";
       color = Colors.green;
     }
 
@@ -54,12 +50,10 @@ class FearGreedCard extends StatelessWidget {
                 ),
               ],
             ),
-
             const SizedBox(height: 20),
-
             Center(
               child: Text(
-                unavailable ? "Unavailable" : score.toInt().toString(),
+                unavailable ? "Unavailable" : score.toString(),
                 style: TextStyle(
                   fontSize: unavailable ? 30 : 46,
                   fontWeight: FontWeight.bold,
@@ -67,9 +61,7 @@ class FearGreedCard extends StatelessWidget {
                 ),
               ),
             ),
-
             const SizedBox(height: 10),
-
             Center(
               child: Text(
                 status,
@@ -80,9 +72,7 @@ class FearGreedCard extends StatelessWidget {
                 ),
               ),
             ),
-
             const SizedBox(height: 18),
-
             LinearProgressIndicator(
               value: score / 100,
               minHeight: 12,
@@ -90,27 +80,15 @@ class FearGreedCard extends StatelessWidget {
               color: color,
               backgroundColor: Colors.white12,
             ),
-
             const SizedBox(height: 14),
-
-            Text(
-              "${AiScoreService.fearGreedStatus} • "
-              "${AiScoreService.fearGreedSource}"
-              "${AiScoreService.fearGreedLastUpdated == null ? '' : ' • ${_formatDate(AiScoreService.fearGreedLastUpdated!)}'}",
+            const Text(
+              "Live • Alternative.me",
               textAlign: TextAlign.center,
-              style: const TextStyle(color: Colors.white54, fontSize: 12),
+              style: TextStyle(color: Colors.white54, fontSize: 12),
             ),
           ],
         ),
       ),
     );
-  }
-
-  String _formatDate(DateTime value) {
-    final local = value.toLocal();
-    final hour = local.hour.toString().padLeft(2, '0');
-    final minute = local.minute.toString().padLeft(2, '0');
-
-    return "${local.year}-${local.month.toString().padLeft(2, '0')}-${local.day.toString().padLeft(2, '0')} $hour:$minute";
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'app/navigation_page.dart';
+import 'utils/app_theme.dart';
 
 void main() {
   runApp(const ProjectAlpha());
@@ -13,7 +14,7 @@ class ProjectAlpha extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Project Alpha',
-      theme: ThemeData.dark(),
+      theme: AppTheme.darkTheme,
       home: const NavigationPage(),
     );
   }
